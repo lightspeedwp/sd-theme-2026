@@ -317,15 +317,11 @@
 				 * read off that 1500px mockup: badge 70px, Trustpilot mark 100px.
 				 *
 				 * The Trustpilot stack keeps the band's arrangement (mark over stars
-				 * over the score line) but not its colours. The footer's sunset
-				 * photograph is light and its copy is neutral-700, so white read as
-				 * washed out (client feedback, 2026-11-06). The mark here is
-				 * `trustpilot-logo-neutral-700.svg`: a copy of the header's
-				 * `trustpilot-logo.svg` with the wordmark's #191919 changed to
-				 * neutral-700 (#5B4E41), so it matches the footer copy. The star keeps
-				 * Trustpilot's green. An `<img>` can't take a CSS colour, so the token
-				 * is baked into the file. ⚠️ If neutral-700 changes in theme.json,
-				 * update the `.st0` fill in that SVG to match.
+				 * over the score line). The mark is `trustpilot-logo-white-green.svg`,
+				 * Trustpilot's own logo for dark grounds: white wordmark, green star.
+				 * It replaced a neutral-700 recolour, which the client found too faint
+				 * to stand out (BugHerd #25, 2026-11-30). The score line keeps
+				 * neutral-700, the footer's body colour.
 				 * Everything variable comes through the `sd/trustpilot` binding
 				 * source. The two number paragraphs are authored empty so a null
 				 * binding prints nothing, and the star tile falls back to the grey
@@ -345,7 +341,7 @@
 
 						<?php /* The mark. Static — theme asset, constant URL — and the one link in the badge. */ ?>
 						<!-- wp:image {"width":"100px","sizeSlug":"full","linkDestination":"custom","className":"sd-trustpilot__logo"} -->
-						<figure class="wp-block-image size-full is-resized sd-trustpilot__logo"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/trustpilot-logo-neutral-700.svg' ) ); ?>" alt="<?php esc_attr_e( 'Trustpilot', 'sd-theme-2026' ); ?>" style="width:100px;height:auto"/></a></figure>
+						<figure class="wp-block-image size-full is-resized sd-trustpilot__logo"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/trustpilot-logo-white-green.svg' ) ); ?>" alt="<?php esc_attr_e( 'Trustpilot', 'sd-theme-2026' ); ?>" style="width:100px;height:auto"/></a></figure>
 						<!-- /wp:image -->
 
 						<?php /* The star tile. Bound on `url`; decorative, because the rating is in the line below it. */ ?>

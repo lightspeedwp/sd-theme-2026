@@ -6,6 +6,15 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Changed
+
+- **Footer Trustpilot mark is the white logo.** ASD-41. BugHerd #25, client email
+  2026-11-30. `patterns/footer.php` now uses Trustpilot's own
+  `trustpilot-logo-white-green.svg` (white wordmark, green star) in place of the
+  neutral-700 recolour, which was too faint to stand out. Position and sizes are
+  unchanged, and so is the neutral-700 score line under it.
+  `trustpilot-logo-neutral-700.svg` is no longer referenced but stays in place.
+
 ## [1.0.0] - 2026-11-19
 
 ### Added
