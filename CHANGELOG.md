@@ -8,19 +8,19 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
-- **Footer Trustpilot mark is Trustpilot's TrustBox Mini.** ASD-41. BugHerd
-  #24 and #25, client email 2026-11-30. `patterns/footer.php` embeds the
-  TrustBox Mini (template `53aa8807dec7e10d38f59f32`, light theme, 180 by
-  100px) in place of the logo, stars and score stack built from the
-  `sd/trustpilot` binding. The client had read the old stack as a broken
-  widget. It moves back to the Brand column, under the logo and level with
-  the info@ line in the Contact column (an 88px spacer measured at 1440px,
-  hidden on small and medium screens), and centres under the logo in a
-  "Brand stack" group as wide as the logo. The We Are Africa badge stays
-  under the Instagram grid, centred on its own. The widget is a `core/html`
-  embed like the homepage carousel, so SD Enhancements now loads Trustpilot's
-  bootstrap on every page. Without the script it falls back to a plain
-  Trustpilot link.
+- **Footer Trustpilot mark moves under the logo and is centred.** ASD-41.
+  BugHerd #24 and #25, client email 2026-11-30. `patterns/footer.php` moves
+  the Trustpilot stack back to the Brand column, under the logo and a little
+  above the info@ line in the Contact column (an 80px spacer, measured at
+  1440px and hidden on small and medium screens). The stack centres under the
+  logo in a "Brand stack" group as wide as the logo, and its parts (the
+  Trustpilot logo, the live star tile and the TrustScore line) centre on each
+  other. It now uses Trustpilot's dark wordmark (`trustpilot-logo.svg`) and
+  neutral-900 text so it stands out on the light sky; the stars link to the
+  review page as well as the logo. The We Are Africa badge stays under the
+  Instagram grid, centred on its own. Trustpilot's TrustBox Mini, which the
+  client sent, was tried and dropped: its contents are always left-aligned in
+  its frame, and its white text washed out.
 - **Header star tile shows the live rating.** ASD-41. `patterns/header.php`
   (desktop and mobile) keeps live's logo and star tile but binds the tile to
   `sd/trustpilot`: `stars_image` for the image and `stars` for the alt text.

@@ -164,43 +164,62 @@
 				/*
 				 * The Trustpilot mark sits under the logo, lower down, level with the
 				 * info@ line in the Contact column (client email 2026-11-30). The
-				 * spacer does the levelling. 88px is measured on dev at 1440px: the
-				 * info@ line starts 133px below the logo, less the column's two
-				 * spacing-30 gaps. Contact's height is fluid, so the match is exact
-				 * at 1440px only. When the columns stack the spacer would leave a gap
+				 * spacer does the levelling. The info@ line starts 133px below the
+				 * logo on dev at 1440px; less the stack's two spacing-30 gaps that is
+				 * 88px, and the spacer is 80px so the mark sits a little above the
+				 * line (2026-12-03). Contact's height is fluid, so the match holds at
+				 * 1440px only. When the columns stack the spacer would leave a gap
 				 * under the logo, so Block Visibility hides it on small and medium
 				 * screens.
 				 *
 				 * The logo and the mark share a "Brand stack" group that is only as
 				 * wide as the logo (`selfStretch: fit` inside a left-justified flex
-				 * group), so the mark centres under the logo, not in the column.
+				 * group), and the mark's own parts are centred on each other: the
+				 * Trustpilot logo, the star tile and the TrustScore line.
 				 *
-				 * The mark is Trustpilot's TrustBox Mini (template
-				 * `53aa8807dec7e10d38f59f32`) at 180 by 100px, light theme. The
-				 * widget scales its contents to the width it is given; 180px keeps
-				 * the stars narrower than the logo. The dark theme's white text
-				 * washed out on the footer's light sky (2026-12-03), as white did on
-				 * the earlier stack (2026-11-06), so the text is dark. The client asked for the
-				 * widget twice, BugHerd #24 (2026-11-13) and #25 (2026-11-30), then
-				 * resent the embed code by email (2026-11-30). It replaced a logo,
-				 * stars and score stack built from the `sd/trustpilot` binding. The
-				 * embed is a `core/html` block for the same reason as the homepage
-				 * carousel in patterns/homepage-sd-difference.php: TrustBox is driven
-				 * by `data-*` attributes that no core block emits. SD Enhancements
-				 * enqueues the bootstrap when a rendered `core/html` block contains
-				 * `trustpilot-widget`. Without the script the box falls back to the
-				 * plain Trustpilot link inside it.
+				 * Not Trustpilot's TrustBox Mini, which the client sent (BugHerd #24,
+				 * #25, email 2026-11-30): it was tried on 2026-12-03 and its frame
+				 * always left-aligns its contents (`data-style-alignment` has no
+				 * effect on that template), its dark theme's white text washed out on
+				 * the light sky, and it cannot be sized exactly. This stack reads the
+				 * same figures from the `sd/trustpilot` binding, which SD Enhancements
+				 * caches from Trustpilot's API. With an empty cache the two numbers
+				 * print nothing and the star tile shows the grey `stars-0.svg`.
+				 *
+				 * Colours: Trustpilot's own dark wordmark, `trustpilot-logo.svg`, as
+				 * on Trustpilot's widgets for light grounds, and the TrustScore line in
+				 * neutral-900, so both stand out on the sky (BugHerd #25 asked for
+				 * the text to stand out; white and neutral-700 both washed out). The
+				 * logo and the stars link to the review page.
 				 */
 				?>
-				<!-- wp:spacer {"height":"88px","blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"medium":true,"small":true}}}}]}} -->
-				<div style="height:88px" aria-hidden="true" class="wp-block-spacer"></div>
+				<!-- wp:spacer {"height":"80px","blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"medium":true,"small":true}}}}]}} -->
+				<div style="height:80px" aria-hidden="true" class="wp-block-spacer"></div>
 				<!-- /wp:spacer -->
 
-				<!-- wp:html -->
-				<div class="trustpilot-widget" data-locale="en-US" data-template-id="53aa8807dec7e10d38f59f32" data-businessunit-id="<?php echo esc_attr( (string) apply_filters( 'sd_enh_trustpilot_business_unit', '564399480000ff0005856b81' ) ); ?>" data-style-height="100px" data-style-width="180px" data-theme="light">
-					<a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Trustpilot', 'sd-theme-2026' ); ?></a>
+				<!-- wp:group {"metadata":{"name":"Trustpilot Score"},"className":"sd-trustpilot","style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+				<div class="wp-block-group sd-trustpilot">
+					<!-- wp:image {"width":"100px","sizeSlug":"full","linkDestination":"custom","className":"sd-trustpilot__logo"} -->
+					<figure class="wp-block-image size-full is-resized sd-trustpilot__logo"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/trustpilot-logo.svg' ) ); ?>" alt="<?php esc_attr_e( 'Trustpilot', 'sd-theme-2026' ); ?>" style="width:100px;height:auto"/></a></figure>
+					<!-- /wp:image -->
+
+					<!-- wp:image {"width":"110px","sizeSlug":"full","linkDestination":"custom","className":"sd-trustpilot__stars","metadata":{"name":"Star rating","bindings":{"url":{"source":"sd/trustpilot","args":{"key":"stars_image"}}}}} -->
+					<figure class="wp-block-image size-full is-resized sd-trustpilot__stars"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/stars/stars-0.svg' ) ); ?>" alt="" style="width:110px;height:auto"/></a></figure>
+					<!-- /wp:image -->
+
+					<!-- wp:group {"metadata":{"name":"TrustScore line"},"className":"sd-trustpilot__line","style":{"spacing":{"blockGap":"var:preset|spacing|5"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->
+					<div class="wp-block-group sd-trustpilot__line">
+						<!-- wp:paragraph {"metadata":{"name":"TrustScore","bindings":{"content":{"source":"sd/trustpilot","args":{"key":"score","prefix":"<?php echo esc_attr_x( 'TrustScore', 'precedes the Trustpilot score figure', 'sd-theme-2026' ); ?> ","suffix":" |"}}}},"className":"sd-trustpilot__score","textColor":"neutral-900","fontSize":"100"} -->
+						<p class="sd-trustpilot__score has-neutral-900-color has-text-color has-100-font-size"></p>
+						<!-- /wp:paragraph -->
+
+						<!-- wp:paragraph {"metadata":{"name":"Review count","bindings":{"content":{"source":"sd/trustpilot","args":{"key":"count","suffix":" <?php echo esc_attr_x( 'reviews', 'follows the Trustpilot review count', 'sd-theme-2026' ); ?>"}}}},"className":"sd-trustpilot__count","textColor":"neutral-900","fontSize":"100"} -->
+						<p class="sd-trustpilot__count has-neutral-900-color has-text-color has-100-font-size"></p>
+						<!-- /wp:paragraph -->
+					</div>
+					<!-- /wp:group -->
 				</div>
-				<!-- /wp:html -->
+				<!-- /wp:group -->
 				</div>
 				<!-- /wp:group -->
 				</div>
