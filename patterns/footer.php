@@ -149,12 +149,13 @@
 				 *
 				 * Measured on live 2026-08-20 at 1440px: the brand mark renders
 				 * 254px wide, the We Are Africa badge 131px. The badge now sits
-				 * under the Instagram grid at 70px (see Trust Marks below).
+				 * beside the Trustpilot widget under the logo at 70px (see Trust
+				 * Marks below).
 				 */
 				?>
 				<!-- wp:group {"metadata":{"name":"Brand wrapper"},"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"left"}} -->
 				<div class="wp-block-group">
-				<!-- wp:group {"metadata":{"name":"Brand stack","description":"As wide as the logo, so the Trustpilot widget centres under it."},"style":{"spacing":{"blockGap":"var:preset|spacing|30"},"layout":{"selfStretch":"fit"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+				<!-- wp:group {"metadata":{"name":"Brand stack","description":"As wide as the logo, so the Trust Marks row centres under it."},"style":{"spacing":{"blockGap":"var:preset|spacing|30"},"layout":{"selfStretch":"fit"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 				<div class="wp-block-group">
 				<!-- wp:image {"id":50258,"width":"254px","sizeSlug":"full","linkDestination":"none"} -->
 				<figure class="wp-block-image size-full is-resized"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/footer-logo.svg" alt="<?php esc_attr_e( 'Southern Destinations — Journeys with Imagination', 'sd-theme-2026' ); ?>" class="wp-image-50258" style="width:254px"/></figure>
@@ -162,62 +163,64 @@
 
 				<?php
 				/*
-				 * The Trustpilot mark sits under the logo, lower down, level with the
-				 * info@ line in the Contact column (client email 2026-11-30). The
-				 * spacer does the levelling. The info@ line starts 133px below the
-				 * logo on dev at 1440px; less the stack's two spacing-30 gaps that is
-				 * 88px, and the spacer is 64px so the mark sits above the line, at
-				 * Zared's call (2026-12-03). Contact's height is fluid, so the match holds at
-				 * 1440px only. When the columns stack the spacer would leave a gap
-				 * under the logo, so Block Visibility hides it on small and medium
-				 * screens.
+				 * Trust Marks: the We Are Africa badge and Trustpilot's TrustBox
+				 * Mini side by side under the logo, as the client's mockup places
+				 * them ("To show placement of Trustpilot and We Are Africa logos",
+				 * resent with email 2026-12-03). That email settles two earlier
+				 * instructions: the badge leaves the Instagram column, where the
+				 * 2026-11-30 email had it centred, and Trustpilot is the larger mark
+				 * ("the TP logo is much more NB than the We Are Africa logo").
 				 *
-				 * The logo and the mark share a "Brand stack" group that is only as
-				 * wide as the logo (`selfStretch: fit` inside a left-justified flex
-				 * group), and the mark's own parts are centred on each other: the
-				 * Trustpilot logo, the star tile and the TrustScore line.
+				 * The spacer drops the row so its foot sits level with the info@
+				 * line in the Contact column, as in the mockup. The info@ line ends
+				 * about 155px below the logo on dev at 1440px. The row is 100px tall
+				 * (the TrustBox frame) and the stack's two spacing-30 gaps take about
+				 * 44px, which leaves 11px, so 12px. Contact's height is fluid, so the
+				 * match holds at 1440px only. When the columns stack the spacer
+				 * would leave a gap under the logo, so Block Visibility hides it on
+				 * small and medium screens.
 				 *
-				 * Not Trustpilot's TrustBox Mini, which the client sent (BugHerd #24,
-				 * #25, email 2026-11-30): it was tried on 2026-12-03 and its frame
-				 * always left-aligns its contents (`data-style-alignment` has no
-				 * effect on that template), its dark theme's white text washed out on
-				 * the light sky, and it cannot be sized exactly. This stack reads the
-				 * same figures from the `sd/trustpilot` binding, which SD Enhancements
-				 * caches from Trustpilot's API. With an empty cache the two numbers
-				 * print nothing and the star tile shows the grey `stars-0.svg`.
+				 * The row centres under the logo because the "Brand stack" group is
+				 * only as wide as the logo (`selfStretch: fit` inside a left-justified
+				 * flex group). 70px badge + spacing-30 gap + 160px TrustBox is about
+				 * 252px, inside the logo's 254px.
 				 *
-				 * Colours: Trustpilot's own dark wordmark, `trustpilot-logo.svg`, as
-				 * on Trustpilot's widgets for light grounds, and the TrustScore line in
-				 * neutral-900, so both stand out on the sky (BugHerd #25 asked for
-				 * the text to stand out; white and neutral-700 both washed out). The
-				 * logo and the stars link to the review page.
+				 * The TrustBox is the Mini the client sent (template
+				 * `53aa8807dec7e10d38f59f32`, BugHerd #24 and #25, email 2026-11-30,
+				 * resent 2026-12-03) in the default light theme: dark text, as on the
+				 * sample in that email, which reads on the light sky (the dark
+				 * theme's white text washed out, 2026-12-03). Below 200px Trustpilot
+				 * scales the widget's contents to the frame; at 160px the logo, stars
+				 * and TrustScore line need about 90px, so the frame is 100px tall.
+				 * Its contents are left-aligned in the frame by Trustpilot's design,
+				 * as on the sample.
+				 *
+				 * The embed is a `core/html` block for the same reason as the homepage
+				 * carousel in patterns/homepage-sd-difference.php: TrustBox is driven
+				 * by `data-*` attributes that no core block emits. SD Enhancements
+				 * enqueues the bootstrap when a rendered `core/html` block contains
+				 * `trustpilot-widget`. Without the script the box falls back to the
+				 * plain Trustpilot link inside it.
+				 *
+				 * The badge stays unlinked at the client's request (BugHerd #4). The
+				 * `-300x300` intermediate is used because the full file is 2250px.
 				 */
 				?>
-				<!-- wp:spacer {"height":"64px","blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"medium":true,"small":true}}}}]}} -->
-				<div style="height:64px" aria-hidden="true" class="wp-block-spacer"></div>
+				<!-- wp:spacer {"height":"12px","blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"medium":true,"small":true}}}}]}} -->
+				<div style="height:12px" aria-hidden="true" class="wp-block-spacer"></div>
 				<!-- /wp:spacer -->
 
-				<!-- wp:group {"metadata":{"name":"Trustpilot Score"},"className":"sd-trustpilot","style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
-				<div class="wp-block-group sd-trustpilot">
-					<!-- wp:image {"width":"125px","sizeSlug":"full","linkDestination":"custom","className":"sd-trustpilot__logo"} -->
-					<figure class="wp-block-image size-full is-resized sd-trustpilot__logo"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/trustpilot-logo.svg' ) ); ?>" alt="<?php esc_attr_e( 'Trustpilot', 'sd-theme-2026' ); ?>" style="width:125px;height:auto"/></a></figure>
+				<!-- wp:group {"metadata":{"name":"Trust Marks"},"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center","verticalAlignment":"center"}} -->
+				<div class="wp-block-group">
+					<!-- wp:image {"id":64289,"width":"70px","sizeSlug":"medium","linkDestination":"none"} -->
+					<figure class="wp-block-image size-medium is-resized"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2024/02/WAA-Tribe-Member-Badge-2024-34-white-300x300.png" alt="<?php esc_attr_e( 'We Are Africa — 2024 Tribe Member', 'sd-theme-2026' ); ?>" class="wp-image-64289" style="width:70px"/></figure>
 					<!-- /wp:image -->
 
-					<!-- wp:image {"width":"140px","sizeSlug":"full","linkDestination":"custom","className":"sd-trustpilot__stars","metadata":{"name":"Star rating","bindings":{"url":{"source":"sd/trustpilot","args":{"key":"stars_image"}}}}} -->
-					<figure class="wp-block-image size-full is-resized sd-trustpilot__stars"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/stars/stars-0.svg' ) ); ?>" alt="" style="width:140px;height:auto"/></a></figure>
-					<!-- /wp:image -->
-
-					<!-- wp:group {"metadata":{"name":"TrustScore line"},"className":"sd-trustpilot__line","style":{"spacing":{"blockGap":"var:preset|spacing|5"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->
-					<div class="wp-block-group sd-trustpilot__line">
-						<!-- wp:paragraph {"metadata":{"name":"TrustScore","bindings":{"content":{"source":"sd/trustpilot","args":{"key":"score","prefix":"<?php echo esc_attr_x( 'TrustScore', 'precedes the Trustpilot score figure', 'sd-theme-2026' ); ?> ","suffix":" |"}}}},"className":"sd-trustpilot__score","textColor":"neutral-900","fontSize":"200"} -->
-						<p class="sd-trustpilot__score has-neutral-900-color has-text-color has-200-font-size"></p>
-						<!-- /wp:paragraph -->
-
-						<!-- wp:paragraph {"metadata":{"name":"Review count","bindings":{"content":{"source":"sd/trustpilot","args":{"key":"count","suffix":" <?php echo esc_attr_x( 'reviews', 'follows the Trustpilot review count', 'sd-theme-2026' ); ?>"}}}},"className":"sd-trustpilot__count","textColor":"neutral-900","fontSize":"200"} -->
-						<p class="sd-trustpilot__count has-neutral-900-color has-text-color has-200-font-size"></p>
-						<!-- /wp:paragraph -->
+					<!-- wp:html -->
+					<div class="trustpilot-widget" data-locale="en-US" data-template-id="53aa8807dec7e10d38f59f32" data-businessunit-id="<?php echo esc_attr( (string) apply_filters( 'sd_enh_trustpilot_business_unit', '564399480000ff0005856b81' ) ); ?>" data-style-height="100px" data-style-width="160px" data-theme="light">
+						<a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Trustpilot', 'sd-theme-2026' ); ?></a>
 					</div>
-					<!-- /wp:group -->
+					<!-- /wp:html -->
 				</div>
 				<!-- /wp:group -->
 				</div>
@@ -316,7 +319,7 @@
 				<h2 class="wp-block-heading has-400-font-size" style="margin-bottom:var(--wp--preset--spacing--40)"><?php esc_html_e( 'Instagram', 'sd-theme-2026' ); ?></h2>
 				<!-- /wp:heading -->
 
-				<!-- wp:group {"metadata":{"name":"Instagram and Trust Marks"},"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+				<!-- wp:group {"metadata":{"name":"Instagram grid wrapper"},"style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
 				<div class="wp-block-group">
 				<?php
 				/*
@@ -370,28 +373,6 @@
 					<!-- /wp:image -->
 					<!-- wp:image {"id":50267,"width":"83px","height":"83px","scale":"cover","sizeSlug":"full","linkDestination":"custom"} -->
 					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/instagram-9.jpg" alt="<?php esc_attr_e( 'An elephant walking across pale desert sand', 'sd-theme-2026' ); ?>" class="wp-image-50267" style="object-fit:cover;width:83px;height:83px"/></a></figure>
-					<!-- /wp:image -->
-				</div>
-				<!-- /wp:group -->
-
-				<?php
-				/*
-				 * Trust Marks: the We Are Africa badge, centred under the Instagram
-				 * grid. It came to the footer from the closing band in
-				 * patterns/why-choose-sd.php at the client's request (BugHerd #21,
-				 * email 2026-11-05), so it shows on every page, and was placed here
-				 * from a mockup (email 2026-11-12) at 70px. The Trustpilot mark that
-				 * shared this row moved back to the Brand column (email 2026-11-30),
-				 * leaving the badge centred on its own, as the client asked.
-				 *
-				 * The badge stays unlinked at the client's request (BugHerd #4). The
-				 * `-300x300` intermediate is used because the full file is 2250px.
-				 */
-				?>
-				<!-- wp:group {"metadata":{"name":"Trust Marks"},"style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center","verticalAlignment":"center"}} -->
-				<div class="wp-block-group">
-					<!-- wp:image {"id":64289,"width":"70px","sizeSlug":"medium","linkDestination":"none"} -->
-					<figure class="wp-block-image size-medium is-resized"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2024/02/WAA-Tribe-Member-Badge-2024-34-white-300x300.png" alt="<?php esc_attr_e( 'We Are Africa — 2024 Tribe Member', 'sd-theme-2026' ); ?>" class="wp-image-64289" style="width:70px"/></figure>
 					<!-- /wp:image -->
 				</div>
 				<!-- /wp:group -->

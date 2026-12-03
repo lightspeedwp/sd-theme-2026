@@ -8,20 +8,21 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
-- **Footer Trustpilot mark moves under the logo and is centred.** ASD-41.
-  BugHerd #24 and #25, client email 2026-11-30. `patterns/footer.php` moves
-  the Trustpilot stack back to the Brand column, under the logo and a little
-  above the info@ line in the Contact column (a 64px spacer, set from a
-  1440px measurement and hidden on small and medium screens). The stack centres under the
-  logo in a "Brand stack" group as wide as the logo, and its parts (the
-  Trustpilot logo, the live star tile and the TrustScore line) centre on each
-  other, at 125px (logo), 140px (stars) and font size 200, up from 100px,
-  110px and 100. It now uses Trustpilot's dark wordmark (`trustpilot-logo.svg`)
-  and neutral-900 text so it stands out on the light sky; the stars link to the
-  review page as well as the logo. The We Are Africa badge stays under the
-  Instagram grid, centred on its own. Trustpilot's TrustBox Mini, which the
-  client sent, was tried and dropped: its contents are always left-aligned in
-  its frame, and its white text washed out.
+- **Footer trust marks sit side by side under the logo.** ASD-41. BugHerd
+  #24 and #25, client emails 2026-11-30 and 2026-12-03, placed from the
+  client's mockup. `patterns/footer.php` puts the We Are Africa badge (70px)
+  and Trustpilot's TrustBox Mini (light theme, 160 by 100px, the client's
+  template) in one "Trust Marks" row under the logo, centred in a "Brand
+  stack" group as wide as the logo. A 12px spacer, hidden on small and medium
+  screens, sets the row's foot level with the info@ line at 1440px. The badge
+  leaves the Instagram column. This replaces the Trustpilot stack built from
+  the `sd/trustpilot` binding.
+- **Trustpilot returns to the "Why choose" band, on its own.** ASD-41. Client
+  email 2026-12-03. `patterns/why-choose-sd.php` adds Trustpilot's TrustBox
+  Mini, the client's code at 150px tall and full width, centred beneath the
+  three value columns. It uses `data-theme="dark"` so it reads on the band's
+  dark photograph. The We Are Africa badge is not in the band; it stays in the
+  footer.
 - **Header star tile shows the live rating.** ASD-41. `patterns/header.php`
   (desktop and mobile) keeps live's logo and star tile but binds the tile to
   `sd/trustpilot`: `stars_image` for the image and `stars` for the alt text.

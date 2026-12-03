@@ -2,7 +2,7 @@
 /**
  * Title: Why Choose Southern Destinations
  * Slug: sd-theme-2026/why-choose-sd
- * Description: The closing band — a section title over three value columns (Trusted, Passionate, Value) on a darkened photograph.
+ * Description: The closing band — a section title over three value columns (Trusted, Passionate, Value) and a centred Trustpilot TrustBox, on a darkened photograph.
  * Categories: sd-theme-2026/call-to-action, sd-theme-2026/features
  * Keywords: why choose, trusted, passionate, value, cta
  * Viewport Width: 1400
@@ -54,15 +54,30 @@
  * drawn in assets/styles/core-heading.css; it is accent-500 and reads correctly
  * on the dark ground, so it is inherited rather than restated.
  *
- * ## The Trustpilot score and the We Are Africa badge are in the footer now
+ * ## Trustpilot beneath the value columns; the We Are Africa badge is not here
  *
- * This band carried both marks side by side beneath the value columns, as live
- * does. At the client's request (BugHerd #21, email 2026-11-05) they moved to
- * the footer, patterns/footer.php, so they show on every page and not only on
- * the templates that carry this band. The white-wordmark Trustpilot stack went
- * with them, along with its measurements against live. Pending client approval.
- * If the move is reverted, restore the "Trustpilot and Membership" columns
- * from git history rather than rebuilding them.
+ * Live carries a small Trustpilot score and the We Are Africa badge side by side
+ * beneath the value columns. Both briefly moved to the footer (BugHerd #21,
+ * email 2026-11-05). The client then asked for Trustpilot back in this band,
+ * on its own, bigger and centred, as Trustpilot's TrustBox Mini (email
+ * 2026-12-03: "We only need the Trustpilot logo. Bigger ... No need for the We
+ * Are Africa logo ... Centred."). The badge stays in the footer, beside the
+ * footer's own Mini, in patterns/footer.php.
+ *
+ * The embed is the client's code (template `53aa8807dec7e10d38f59f32`, 150px
+ * tall, full width) with one change: `data-theme="dark"`. The client's code has
+ * no theme, so it renders Trustpilot's light theme, whose dark text and
+ * wordmark do not read on this band's dark photograph. The footer, on a light
+ * sky, uses the light theme. Trustpilot caps the widget's contents at 255px and
+ * centres that box in its frame (`.tp-widget-wrapper{margin:0 auto}`), so a
+ * full-width frame centres it; inside the box the logo, stars and score are
+ * left-aligned by Trustpilot's design, as on the client's sample.
+ *
+ * It is a `core/html` block for the same reason as the homepage carousel in
+ * patterns/homepage-sd-difference.php: TrustBox is driven by `data-*`
+ * attributes that no core block emits. SD Enhancements enqueues the bootstrap
+ * when a rendered `core/html` block contains `trustpilot-widget`. Without the
+ * script the box falls back to the plain Trustpilot link inside it.
  *
  * The uploads URLs are dev's, the same deliberate exception patterns/footer.php
  * documents at length, and they are written literally as core writes asset URLs.
@@ -120,5 +135,11 @@
 		<!-- /wp:column -->
 	</div>
 	<!-- /wp:columns -->
+
+	<!-- wp:html -->
+	<div class="trustpilot-widget" data-locale="en-US" data-template-id="53aa8807dec7e10d38f59f32" data-businessunit-id="<?php echo esc_attr( (string) apply_filters( 'sd_enh_trustpilot_business_unit', '564399480000ff0005856b81' ) ); ?>" data-style-height="150px" data-style-width="100%" data-theme="dark">
+		<a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Trustpilot', 'sd-theme-2026' ); ?></a>
+	</div>
+	<!-- /wp:html -->
 </section>
 <!-- /wp:group -->
