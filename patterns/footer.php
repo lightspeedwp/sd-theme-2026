@@ -149,7 +149,7 @@
 				 *
 				 * Measured on live 2026-08-20 at 1440px: the brand mark renders
 				 * 254px wide, the We Are Africa badge 131px. The badge now sits
-				 * beside the Trustpilot widget under the logo at 70px (see Trust
+				 * beside the Trustpilot widget under the logo at 90px (see Trust
 				 * Marks below).
 				 */
 				?>
@@ -171,19 +171,23 @@
 				 * 2026-11-30 email had it centred, and Trustpilot is the larger mark
 				 * ("the TP logo is much more NB than the We Are Africa logo").
 				 *
-				 * The spacer drops the row so its foot sits level with the info@
-				 * line in the Contact column, as in the mockup. The info@ line ends
-				 * about 155px below the logo on dev at 1440px. The row is 100px tall
-				 * (the TrustBox frame) and the stack's two spacing-30 gaps take about
-				 * 44px, which leaves 11px, so 12px. Contact's height is fluid, so the
-				 * match holds at 1440px only. When the columns stack the spacer
-				 * would leave a gap under the logo, so Block Visibility hides it on
-				 * small and medium screens.
+				 * The spacer drops the row below the logo. The info@ line in the
+				 * Contact column ends about 155px below the logo on dev at 1440px;
+				 * the row is 100px tall (the TrustBox frame) and the stack's two
+				 * spacing-30 gaps take about 44px, so 12px would set the row's foot
+				 * level with that line. It is 32px, a little lower, at Zared's call
+				 * (2026-12-03). Contact's height is fluid, so the relation holds at
+				 * 1440px only. When the columns stack the spacer would leave a gap
+				 * under the logo, so Block Visibility hides it on small and medium
+				 * screens.
 				 *
-				 * The row centres under the logo because the "Brand stack" group is
-				 * only as wide as the logo (`selfStretch: fit` inside a left-justified
-				 * flex group). 70px badge + spacing-30 gap + 160px TrustBox is about
-				 * 252px, inside the logo's 254px.
+				 * The badge is 90px, the height of the TrustBox's visible contents
+				 * (logo, stars and TrustScore line), so the two marks balance; it is
+				 * square, so 90px is its width too. The row centres under the logo
+				 * because the "Brand stack" group is only as wide as its widest child
+				 * (`selfStretch: fit` inside a left-justified flex group): 90px badge
+				 * + spacing-30 gap + 160px TrustBox is about 272px, so the row sets
+				 * the stack's width and the 254px logo centres over it.
 				 *
 				 * The TrustBox is the Mini the client sent (template
 				 * `53aa8807dec7e10d38f59f32`, BugHerd #24 and #25, email 2026-11-30,
@@ -206,14 +210,14 @@
 				 * `-300x300` intermediate is used because the full file is 2250px.
 				 */
 				?>
-				<!-- wp:spacer {"height":"12px","blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"medium":true,"small":true}}}}]}} -->
-				<div style="height:12px" aria-hidden="true" class="wp-block-spacer"></div>
+				<!-- wp:spacer {"height":"32px","blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"medium":true,"small":true}}}}]}} -->
+				<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
 				<!-- /wp:spacer -->
 
 				<!-- wp:group {"metadata":{"name":"Trust Marks"},"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center","verticalAlignment":"center"}} -->
 				<div class="wp-block-group">
-					<!-- wp:image {"id":64289,"width":"70px","sizeSlug":"medium","linkDestination":"none"} -->
-					<figure class="wp-block-image size-medium is-resized"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2024/02/WAA-Tribe-Member-Badge-2024-34-white-300x300.png" alt="<?php esc_attr_e( 'We Are Africa — 2024 Tribe Member', 'sd-theme-2026' ); ?>" class="wp-image-64289" style="width:70px"/></figure>
+					<!-- wp:image {"id":64289,"width":"90px","sizeSlug":"medium","linkDestination":"none"} -->
+					<figure class="wp-block-image size-medium is-resized"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2024/02/WAA-Tribe-Member-Badge-2024-34-white-300x300.png" alt="<?php esc_attr_e( 'We Are Africa — 2024 Tribe Member', 'sd-theme-2026' ); ?>" class="wp-image-64289" style="width:90px"/></figure>
 					<!-- /wp:image -->
 
 					<!-- wp:html -->

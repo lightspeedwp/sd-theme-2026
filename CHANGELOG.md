@@ -10,11 +10,12 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 - **Footer trust marks sit side by side under the logo.** ASD-41. BugHerd
   #24 and #25, client emails 2026-11-30 and 2026-12-03, placed from the
-  client's mockup. `patterns/footer.php` puts the We Are Africa badge (70px)
+  client's mockup. `patterns/footer.php` puts the We Are Africa badge (90px, the height of the
+  TrustBox's contents, so the two balance)
   and Trustpilot's TrustBox Mini (light theme, 160 by 100px, the client's
   template) in one "Trust Marks" row under the logo, centred in a "Brand
-  stack" group as wide as the logo. A 12px spacer, hidden on small and medium
-  screens, sets the row's foot level with the info@ line at 1440px. The badge
+  stack" group. A 32px spacer, hidden on small and medium screens, drops the
+  row a little below the logo, its foot just under the info@ line at 1440px. The badge
   leaves the Instagram column. This replaces the Trustpilot stack built from
   the `sd/trustpilot` binding.
 - **Trustpilot returns to the "Why choose" band, on its own.** ASD-41. Client
