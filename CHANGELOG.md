@@ -8,26 +8,25 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Changed
 
-- **Footer Trustpilot mark is Trustpilot's TrustBox Mini, in white.** ASD-41.
-  BugHerd #24 and #25, client email 2026-11-30. `patterns/footer.php` embeds
-  the TrustBox Mini (template `53aa8807dec7e10d38f59f32`, dark theme) in place
-  of the logo, stars and score stack built from the `sd/trustpilot` binding.
-  The logo, stars, TrustScore and review count all render white, and the whole
-  box links to the review page. The client had read the old stack as a broken
+- **Footer Trustpilot mark is Trustpilot's TrustBox Mini.** ASD-41. BugHerd
+  #24 and #25, client email 2026-11-30. `patterns/footer.php` embeds the
+  TrustBox Mini (template `53aa8807dec7e10d38f59f32`, light theme, 180 by
+  100px) in place of the logo, stars and score stack built from the
+  `sd/trustpilot` binding. The client had read the old stack as a broken
   widget. It moves back to the Brand column, under the logo and level with
   the info@ line in the Contact column (an 88px spacer measured at 1440px,
-  hidden on small and medium screens). The We Are Africa badge stays under the
-  Instagram grid, centred on its own.
-- **Header Trustpilot mark shows the live rating.** ASD-41. `patterns/header.php`
-  (desktop and mobile) embeds the TrustBox Micro Star (template
-  `5419b732fbfb950b10de65e5`, light theme) in place of a static logo and a
-  hard-coded `stars-5.svg` whose alt text claimed "Rated 5 out of 5" whatever
-  the real score was.
-- Both widgets are `core/html` embeds like the homepage carousel, so SD
-  Enhancements now loads Trustpilot's bootstrap on every page. Without the
-  script each falls back to a plain Trustpilot link. The `trustpilot-logo*.svg`
-  and `stars/` assets stay in place: `patterns/trustpilot-score*.php` still use
-  them.
+  hidden on small and medium screens), and centres under the logo in a
+  "Brand stack" group as wide as the logo. The We Are Africa badge stays
+  under the Instagram grid, centred on its own. The widget is a `core/html`
+  embed like the homepage carousel, so SD Enhancements now loads Trustpilot's
+  bootstrap on every page. Without the script it falls back to a plain
+  Trustpilot link.
+- **Header star tile shows the live rating.** ASD-41. `patterns/header.php`
+  (desktop and mobile) keeps live's logo and star tile but binds the tile to
+  `sd/trustpilot`: `stars_image` for the image and `stars` for the alt text.
+  It was a hard-coded `stars-5.svg` with alt text "Rated 5 out of 5 on
+  Trustpilot", carried over from live. With an empty cache it falls back to
+  the grey `stars-0.svg`.
 
 ## [1.0.0] - 2026-11-19
 

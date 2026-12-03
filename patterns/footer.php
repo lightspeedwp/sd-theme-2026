@@ -152,6 +152,10 @@
 				 * under the Instagram grid at 70px (see Trust Marks below).
 				 */
 				?>
+				<!-- wp:group {"metadata":{"name":"Brand wrapper"},"style":{"spacing":{"blockGap":"0"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"left"}} -->
+				<div class="wp-block-group">
+				<!-- wp:group {"metadata":{"name":"Brand stack","description":"As wide as the logo, so the Trustpilot widget centres under it."},"style":{"spacing":{"blockGap":"var:preset|spacing|30"},"layout":{"selfStretch":"fit"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
+				<div class="wp-block-group">
 				<!-- wp:image {"id":50258,"width":"254px","sizeSlug":"full","linkDestination":"none"} -->
 				<figure class="wp-block-image size-full is-resized"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/footer-logo.svg" alt="<?php esc_attr_e( 'Southern Destinations — Journeys with Imagination', 'sd-theme-2026' ); ?>" class="wp-image-50258" style="width:254px"/></figure>
 				<!-- /wp:image -->
@@ -167,9 +171,16 @@
 				 * under the logo, so Block Visibility hides it on small and medium
 				 * screens.
 				 *
+				 * The logo and the mark share a "Brand stack" group that is only as
+				 * wide as the logo (`selfStretch: fit` inside a left-justified flex
+				 * group), so the mark centres under the logo, not in the column.
+				 *
 				 * The mark is Trustpilot's TrustBox Mini (template
-				 * `53aa8807dec7e10d38f59f32`) in its dark theme, so the logo, stars,
-				 * TrustScore and review count are all white. The client asked for the
+				 * `53aa8807dec7e10d38f59f32`) at 180 by 100px, light theme. The
+				 * widget scales its contents to the width it is given; 180px keeps
+				 * the stars narrower than the logo. The dark theme's white text
+				 * washed out on the footer's light sky (2026-12-03), as white did on
+				 * the earlier stack (2026-11-06), so the text is dark. The client asked for the
 				 * widget twice, BugHerd #24 (2026-11-13) and #25 (2026-11-30), then
 				 * resent the embed code by email (2026-11-30). It replaced a logo,
 				 * stars and score stack built from the `sd/trustpilot` binding. The
@@ -186,10 +197,14 @@
 				<!-- /wp:spacer -->
 
 				<!-- wp:html -->
-				<div class="trustpilot-widget" data-locale="en-US" data-template-id="53aa8807dec7e10d38f59f32" data-businessunit-id="<?php echo esc_attr( (string) apply_filters( 'sd_enh_trustpilot_business_unit', '564399480000ff0005856b81' ) ); ?>" data-style-height="150px" data-style-width="100%" data-theme="dark">
+				<div class="trustpilot-widget" data-locale="en-US" data-template-id="53aa8807dec7e10d38f59f32" data-businessunit-id="<?php echo esc_attr( (string) apply_filters( 'sd_enh_trustpilot_business_unit', '564399480000ff0005856b81' ) ); ?>" data-style-height="100px" data-style-width="180px" data-theme="light">
 					<a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Trustpilot', 'sd-theme-2026' ); ?></a>
 				</div>
 				<!-- /wp:html -->
+				</div>
+				<!-- /wp:group -->
+				</div>
+				<!-- /wp:group -->
 			</div>
 			<!-- /wp:column -->
 
