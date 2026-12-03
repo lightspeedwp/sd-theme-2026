@@ -11,12 +11,13 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - **Footer Trustpilot mark moves under the logo and is centred.** ASD-41.
   BugHerd #24 and #25, client email 2026-11-30. `patterns/footer.php` moves
   the Trustpilot stack back to the Brand column, under the logo and a little
-  above the info@ line in the Contact column (an 80px spacer, measured at
-  1440px and hidden on small and medium screens). The stack centres under the
+  above the info@ line in the Contact column (a 64px spacer, set from a
+  1440px measurement and hidden on small and medium screens). The stack centres under the
   logo in a "Brand stack" group as wide as the logo, and its parts (the
   Trustpilot logo, the live star tile and the TrustScore line) centre on each
-  other. It now uses Trustpilot's dark wordmark (`trustpilot-logo.svg`) and
-  neutral-900 text so it stands out on the light sky; the stars link to the
+  other, at 125px (logo), 140px (stars) and font size 200, up from 100px,
+  110px and 100. It now uses Trustpilot's dark wordmark (`trustpilot-logo.svg`)
+  and neutral-900 text so it stands out on the light sky; the stars link to the
   review page as well as the logo. The We Are Africa badge stays under the
   Instagram grid, centred on its own. Trustpilot's TrustBox Mini, which the
   client sent, was tried and dropped: its contents are always left-aligned in

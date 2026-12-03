@@ -166,8 +166,8 @@
 				 * info@ line in the Contact column (client email 2026-11-30). The
 				 * spacer does the levelling. The info@ line starts 133px below the
 				 * logo on dev at 1440px; less the stack's two spacing-30 gaps that is
-				 * 88px, and the spacer is 80px so the mark sits a little above the
-				 * line (2026-12-03). Contact's height is fluid, so the match holds at
+				 * 88px, and the spacer is 64px so the mark sits above the line, at
+				 * Zared's call (2026-12-03). Contact's height is fluid, so the match holds at
 				 * 1440px only. When the columns stack the spacer would leave a gap
 				 * under the logo, so Block Visibility hides it on small and medium
 				 * screens.
@@ -193,28 +193,28 @@
 				 * logo and the stars link to the review page.
 				 */
 				?>
-				<!-- wp:spacer {"height":"80px","blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"medium":true,"small":true}}}}]}} -->
-				<div style="height:80px" aria-hidden="true" class="wp-block-spacer"></div>
+				<!-- wp:spacer {"height":"64px","blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"medium":true,"small":true}}}}]}} -->
+				<div style="height:64px" aria-hidden="true" class="wp-block-spacer"></div>
 				<!-- /wp:spacer -->
 
 				<!-- wp:group {"metadata":{"name":"Trustpilot Score"},"className":"sd-trustpilot","style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 				<div class="wp-block-group sd-trustpilot">
-					<!-- wp:image {"width":"100px","sizeSlug":"full","linkDestination":"custom","className":"sd-trustpilot__logo"} -->
-					<figure class="wp-block-image size-full is-resized sd-trustpilot__logo"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/trustpilot-logo.svg' ) ); ?>" alt="<?php esc_attr_e( 'Trustpilot', 'sd-theme-2026' ); ?>" style="width:100px;height:auto"/></a></figure>
+					<!-- wp:image {"width":"125px","sizeSlug":"full","linkDestination":"custom","className":"sd-trustpilot__logo"} -->
+					<figure class="wp-block-image size-full is-resized sd-trustpilot__logo"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/trustpilot-logo.svg' ) ); ?>" alt="<?php esc_attr_e( 'Trustpilot', 'sd-theme-2026' ); ?>" style="width:125px;height:auto"/></a></figure>
 					<!-- /wp:image -->
 
-					<!-- wp:image {"width":"110px","sizeSlug":"full","linkDestination":"custom","className":"sd-trustpilot__stars","metadata":{"name":"Star rating","bindings":{"url":{"source":"sd/trustpilot","args":{"key":"stars_image"}}}}} -->
-					<figure class="wp-block-image size-full is-resized sd-trustpilot__stars"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/stars/stars-0.svg' ) ); ?>" alt="" style="width:110px;height:auto"/></a></figure>
+					<!-- wp:image {"width":"140px","sizeSlug":"full","linkDestination":"custom","className":"sd-trustpilot__stars","metadata":{"name":"Star rating","bindings":{"url":{"source":"sd/trustpilot","args":{"key":"stars_image"}}}}} -->
+					<figure class="wp-block-image size-full is-resized sd-trustpilot__stars"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/stars/stars-0.svg' ) ); ?>" alt="" style="width:140px;height:auto"/></a></figure>
 					<!-- /wp:image -->
 
 					<!-- wp:group {"metadata":{"name":"TrustScore line"},"className":"sd-trustpilot__line","style":{"spacing":{"blockGap":"var:preset|spacing|5"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->
 					<div class="wp-block-group sd-trustpilot__line">
-						<!-- wp:paragraph {"metadata":{"name":"TrustScore","bindings":{"content":{"source":"sd/trustpilot","args":{"key":"score","prefix":"<?php echo esc_attr_x( 'TrustScore', 'precedes the Trustpilot score figure', 'sd-theme-2026' ); ?> ","suffix":" |"}}}},"className":"sd-trustpilot__score","textColor":"neutral-900","fontSize":"100"} -->
-						<p class="sd-trustpilot__score has-neutral-900-color has-text-color has-100-font-size"></p>
+						<!-- wp:paragraph {"metadata":{"name":"TrustScore","bindings":{"content":{"source":"sd/trustpilot","args":{"key":"score","prefix":"<?php echo esc_attr_x( 'TrustScore', 'precedes the Trustpilot score figure', 'sd-theme-2026' ); ?> ","suffix":" |"}}}},"className":"sd-trustpilot__score","textColor":"neutral-900","fontSize":"200"} -->
+						<p class="sd-trustpilot__score has-neutral-900-color has-text-color has-200-font-size"></p>
 						<!-- /wp:paragraph -->
 
-						<!-- wp:paragraph {"metadata":{"name":"Review count","bindings":{"content":{"source":"sd/trustpilot","args":{"key":"count","suffix":" <?php echo esc_attr_x( 'reviews', 'follows the Trustpilot review count', 'sd-theme-2026' ); ?>"}}}},"className":"sd-trustpilot__count","textColor":"neutral-900","fontSize":"100"} -->
-						<p class="sd-trustpilot__count has-neutral-900-color has-text-color has-100-font-size"></p>
+						<!-- wp:paragraph {"metadata":{"name":"Review count","bindings":{"content":{"source":"sd/trustpilot","args":{"key":"count","suffix":" <?php echo esc_attr_x( 'reviews', 'follows the Trustpilot review count', 'sd-theme-2026' ); ?>"}}}},"className":"sd-trustpilot__count","textColor":"neutral-900","fontSize":"200"} -->
+						<p class="sd-trustpilot__count has-neutral-900-color has-text-color has-200-font-size"></p>
 						<!-- /wp:paragraph -->
 					</div>
 					<!-- /wp:group -->
