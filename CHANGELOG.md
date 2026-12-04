@@ -6,16 +6,26 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
-### Fixed
+### Added
 
-- **Theme images no longer load from the dev site once live.** ASD-32. 91
-  image URLs in 21 files (the footer, homepage, archive, search, 404 and brand
-  patterns, `parts/mobile-menu.html` and `assets/styles/core-group.css`) were
-  absolute links to `southerndestinations.lightspeedwp.dev`. The go-live
-  search-replace only rewrites the database, so they would have reached live
-  unchanged. They are now root-relative (`/wp-content/uploads/…`), which
-  resolves on whichever host serves the theme. All 42 images return 200 on dev.
-  AGENTS.md now states the rule and the check to run before a release.
+- 🧪 **The footer trust marks have a layout test.** ASD-41.
+  `parts/footer.spec.js` loads the front page at seven widths from 375px to
+  1440px and checks that the We Are Africa badge and the TrustBox stay
+  inside the logo column and on screen, side by side where the column fits
+  them and stacked and centred where it doesn't; at 1280px and 1440px they
+  must be side by side, as the client approved. It covers 782px to 1200px,
+  which no breakpoint project reaches, and where the row first shipped cut
+  off. Trustpilot is blocked and stood in for by a fixed-size box from the
+  widget's own `data-style-*` sizes, so the test doesn't depend on the
+  third-party script. Forcing the row back to `nowrap` fails it at 782,
+  1024 and 1200px.
+- 🧪 **A unit test keeps uploads URLs root-relative.** ASD-32.
+  `tests/unit/theme/uploads-urls.test.js` reads every file the theme ships
+  (patterns, parts, templates, style variations, stylesheets, scripts,
+  `inc/`, `functions.php` and `theme.json`) and fails on any uploads URL that
+  names a host, or any mention of the dev host. It replaces the manual
+  pre-release `git grep` in AGENTS.md and runs with `npm run test:unit` in CI.
+  Run against v1.0.0's footer, it fails on each of that file's dev-host lines.
 
 ### Changed
 
@@ -28,7 +38,9 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   stack" group. A 32px spacer, hidden on small and medium screens, drops the
   row a little below the logo, its foot just under the info@ line at 1440px. The badge
   leaves the Instagram column. This replaces the Trustpilot stack built from
-  the `sd/trustpilot` binding.
+  the `sd/trustpilot` binding. Where the logo column is narrower than the
+  row (below about 1210px, until the columns stack), the badge wraps above
+  the TrustBox instead of running off the left edge of the screen.
 - **Trustpilot returns to the "Why choose" band, on its own.** ASD-41. Client
   email 2026-12-03. `patterns/why-choose-sd.php` adds Trustpilot's TrustBox
   Mini, the client's code at 150px tall and full width, centred beneath the
@@ -41,6 +53,17 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   It was a hard-coded `stars-5.svg` with alt text "Rated 5 out of 5 on
   Trustpilot", carried over from live. With an empty cache it falls back to
   the grey `stars-0.svg`.
+
+### Fixed
+
+- **Theme images no longer load from the dev site once live.** ASD-32. 91
+  image URLs in 21 files (the footer, homepage, archive, search, 404 and brand
+  patterns, `parts/mobile-menu.html` and `assets/styles/core-group.css`) were
+  absolute links to `southerndestinations.lightspeedwp.dev`. The go-live
+  search-replace only rewrites the database, so they would have reached live
+  unchanged. They are now root-relative (`/wp-content/uploads/…`), which
+  resolves on whichever host serves the theme. All 42 images return 200 on dev.
+  AGENTS.md now states the rule, and a unit test enforces it (see Added).
 
 ## [1.0.0] - 2026-11-19
 
