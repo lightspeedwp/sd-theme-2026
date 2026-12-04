@@ -49,10 +49,9 @@
  */
 
 /*
- * Dev uploads URLs, written out plainly — the same deliberate exception that
- * patterns/footer.php makes and documents at length. The go-live deployment runs
- * a find-and-replace over the dev host by convention, so they need no code
- * change and no indirection here.
+ * Root-relative uploads paths (`/wp-content/uploads/…`), as patterns/footer.php
+ * explains. The go-live search-replace rewrites the database only, never theme
+ * files, so no host is written here.
  */
 
 /*

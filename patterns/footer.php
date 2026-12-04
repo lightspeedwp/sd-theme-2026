@@ -77,15 +77,15 @@
  * real media, it is deployed to live wholesale, and local only ever needs the
  * images to render.
  *
- * So the URLs are dev's, written out plainly. Local pulls them straight from dev
- * — no seeding step, no per-environment resolution, nothing to keep in sync —
- * and the editor shows the images to anyone opening the pattern anywhere.
+ * So the URLs are root-relative uploads paths (`/wp-content/uploads/…`), with no
+ * host. They resolve against whichever site serves the theme: dev's media on
+ * dev, live's after the deploy. There is no seeding step and nothing to keep in
+ * sync. Local 404s on them only because media isn't synced there.
  *
- * They are written literally, as core writes asset URLs, and the go-live
- * deployment runs a find-and-replace over the dev host by convention — so they
- * need no code change and no indirection here. The one copy that replace will
- * not reach is in assets/styles/core-group.css, which carries the mobile
- * photograph's media query; check that file in the same pass.
+ * Never write a host into them. The go-live search-replace rewrites the
+ * database only, never theme files, so a full URL here would reach live still
+ * pointing at dev. The same rule covers assets/styles/core-group.css, which
+ * carries the mobile photograph's media query. → AGENTS.md.
  */
 
 /*

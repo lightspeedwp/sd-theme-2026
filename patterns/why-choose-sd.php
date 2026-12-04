@@ -79,10 +79,9 @@
  * when a rendered `core/html` block contains `trustpilot-widget`. Without the
  * script the box falls back to the plain Trustpilot link inside it.
  *
- * The uploads URLs are dev's, the same deliberate exception patterns/footer.php
- * documents at length, and they are written literally as core writes asset URLs.
- * The go-live deployment runs a find-and-replace over the dev host by
- * convention, so they need no code change and no indirection here.
+ * The uploads URLs are root-relative (`/wp-content/uploads/…`), as
+ * patterns/footer.php explains. The go-live search-replace rewrites the
+ * database only, never theme files, so no host is written here.
  *
  * The three value columns are written out in full rather than looped: a pattern
  * is block markup, and core's patterns hold no loops.

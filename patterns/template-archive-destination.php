@@ -74,9 +74,9 @@
  * per-environment attachment-ID resolver buys nothing and costs a lookup per
  * asset.
  *
- * The URLs are written literally, as core writes asset URLs. The go-live
- * deployment runs a find-and-replace over the dev host by convention, so they
- * need no code change and no indirection here.
+ * The URLs are root-relative uploads paths (`/wp-content/uploads/…`), so they
+ * resolve on whichever host serves the theme. The go-live search-replace
+ * rewrites the database only, never theme files: never write a host here.
  */
 ?>
 

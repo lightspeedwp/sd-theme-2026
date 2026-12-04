@@ -120,11 +120,11 @@
 	 * pages — see template-archive-destination.php for the reasoning on
 	 * `dimRatio`, the decorative `alt` and the flow-layout content group.
 	 *
-	 * The image is live's own `banner-specials-1920x454.jpg`, written out as a
-	 * literal uploads URL against the dev host: that is the one exception to
-	 * "no per-install values" in this theme, because the go-live deployment
-	 * runs a find-and-replace over the host and an indirection would still be
-	 * a hardcoded dev host, one step further away.
+	 * The image is live's own `banner-specials-1920x454.jpg`, written as a
+	 * root-relative uploads path (`/wp-content/uploads/…`) so it resolves on
+	 * whichever host serves the theme. The go-live search-replace rewrites the
+	 * database only, never theme files, so a host written here would reach
+	 * live unchanged. → AGENTS.md.
 	 *
 	 * The heading and the tagline are an ordinary `core/heading` and
 	 * `core/paragraph` carrying live's own wording. They were bound to Tour

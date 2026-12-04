@@ -43,11 +43,11 @@
  * rather than generated in a loop: a pattern is block markup, and it is the
  * shape the editor itself writes when the client re-picks the pool.
  *
- * ⚠️ Those IDs are dev's, and unlike a URL they cannot be fixed with a
- * search-replace. If the media is ever re-imported rather than migrated, re-pick
- * the pool in the editor; the plugin reads the attribute, not this markup. The
- * URLs are dev's too — the same deliberate exception patterns/footer.php
- * documents at length, and the go-live find-and-replace covers them.
+ * ⚠️ Those IDs are dev's, and survive only because dev is deployed to live
+ * wholesale. If the media is ever re-imported rather than migrated, re-pick the
+ * pool in the editor; the plugin reads the attribute, not this markup. The URLs
+ * are root-relative uploads paths, as patterns/footer.php explains, so they
+ * resolve on any host and need no change at deploy.
  */
 ?>
 <!-- wp:cover {"url":"/wp-content/uploads/2019/10/home-slider1.jpg","id":52466,"dimRatio":0,"overlayColor":"contrast","isUserOverlayColor":true,"minHeight":720,"minHeightUnit":"px","contentPosition":"center center","tagName":"section","metadata":{"name":"Homepage - Hero"},"align":"full","style":{"spacing":{"margin":{"top":"var:preset|spacing|0","bottom":"var:preset|spacing|0"}}},"layout":{"type":"constrained"},"sdRotatingImages":[{"id":52466,"url":"/wp-content/uploads/2019/10/home-slider1.jpg"},{"id":52467,"url":"/wp-content/uploads/2019/10/home-slider2.jpg"},{"id":52468,"url":"/wp-content/uploads/2019/10/home-slider3.jpg"},{"id":52469,"url":"/wp-content/uploads/2019/10/home-slider4.jpg"},{"id":52470,"url":"/wp-content/uploads/2019/10/home-slider5.jpg"},{"id":52471,"url":"/wp-content/uploads/2019/10/home-slider6.jpg"},{"id":52472,"url":"/wp-content/uploads/2019/10/home-slider7.jpg"},{"id":52473,"url":"/wp-content/uploads/2019/10/home-slider8.jpg"},{"id":52474,"url":"/wp-content/uploads/2019/10/home-slider9.jpg"},{"id":52475,"url":"/wp-content/uploads/2019/10/home-slider10.jpg"},{"id":52476,"url":"/wp-content/uploads/2019/10/home-slider11.jpg"}],"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"small":true,"medium":true}}}}]}} -->

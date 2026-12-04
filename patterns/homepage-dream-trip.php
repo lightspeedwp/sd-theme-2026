@@ -30,9 +30,9 @@
  * live's originals were the generic `path-1`/`mask-2`, which collide with any
  * other inline SVG on the page.
  *
- * The uploads URL is dev's, written literally as core writes asset URLs. The
- * go-live deployment runs a find-and-replace over the dev host by convention,
- * so it needs no code change and no indirection here.
+ * The uploads URL is root-relative (`/wp-content/uploads/…`), as
+ * patterns/footer.php explains. The go-live search-replace rewrites the
+ * database only, never theme files, so no host is written here.
  */
 
 ?>

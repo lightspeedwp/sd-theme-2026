@@ -74,8 +74,9 @@
  *
  * `404-bg-img-1920x790.jpg`, the image live names inline in `404.php` as a CSS
  * `background-image`. Verified present on dev (HTTP 200, 2026-09-17), so it is
- * addressed by its uploads URL like every other banner in this theme — the
- * go-live deploy runs a find-and-replace over the dev host. → AGENTS.md.
+ * addressed by its root-relative uploads path like every other banner in this
+ * theme. The go-live search-replace rewrites the database only, never theme
+ * files, so no host is written here. → AGENTS.md.
  *
  * It is the cover device, `dimRatio`, overlay colour and 360px floor that
  * `patterns/template-archive-destination.php` established and every banner since
