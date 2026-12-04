@@ -6,6 +6,20 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- 🧪 **The footer trust marks have a layout test.** ASD-41.
+  `parts/footer.spec.js` loads the front page at seven widths from 375px to
+  1440px and checks that the We Are Africa badge and the TrustBox stay
+  inside the logo column and on screen, side by side where the column fits
+  them and stacked and centred where it doesn't; at 1280px and 1440px they
+  must be side by side, as the client approved. It covers 782px to 1200px,
+  which no breakpoint project reaches, and where the row first shipped cut
+  off. Trustpilot is blocked and stood in for by a fixed-size box from the
+  widget's own `data-style-*` sizes, so the test doesn't depend on the
+  third-party script. Forcing the row back to `nowrap` fails it at 782,
+  1024 and 1200px.
+
 ### Changed
 
 - **Footer trust marks sit side by side under the logo.** ASD-41. BugHerd
