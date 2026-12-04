@@ -77,6 +77,17 @@
  * landmark hits "banner" twice for one header and cannot tell which is which.
  * The outer wrapper is the landmark; this is its content.
  */
+
+/*
+ * The Trustpilot mark, desktop and mobile, is live's: the logo and a star tile,
+ * linked to the review page. Live's star tile is hard-coded to five stars
+ * (`tp_overall_score()` sets `$stars = 5`), and this port carried that across.
+ * The tile is now bound to the `sd/trustpilot` source, as the score badge in
+ * patterns/trustpilot-score.php is: `stars_image` picks the rating's tile and
+ * `stars` writes the alt text. With an empty cache the bindings return null and
+ * the authored grey `stars-0.svg` shows, with neutral alt text, so the header
+ * never claims a rating it doesn't have (2026-12-03).
+ */
 ?>
 <!-- wp:group {"metadata":{"name":"Header - Desktop","patternName":"sd-theme-2026/header","description":"Site header — the logo beside a right-hand cluster carrying the Trustpilot mark, the Call Us numbers and the enquiry action, above the mega-menu navigation and a fold-out search. Sticks on scroll.","categories":["header","sd-theme-2026/menu"]},"align":"full","className":"is-style-header","style":{"spacing":{"blockGap":"0"},"position":{"type":"sticky","top":"0px"}},"layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"medium":true,"small":true}}}}]}} -->
 <div class="wp-block-group alignfull is-style-header"><!-- wp:columns {"verticalAlignment":"center","align":"wide"} -->
@@ -91,8 +102,8 @@
 <figure class="wp-block-image size-full is-resized sd-trustpilot__logo"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/trustpilot-logo.svg' ) ); ?>" alt="<?php esc_attr_e( 'Trustpilot', 'sd-theme-2026' ); ?>" style="width:100px;height:auto"/></a></figure>
 <!-- /wp:image -->
 
-<!-- wp:image {"width":"143px","sizeSlug":"full","linkDestination":"custom","className":"sd-trustpilot__stars"} -->
-<figure class="wp-block-image size-full is-resized sd-trustpilot__stars"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/stars/stars-5.svg' ) ); ?>" alt="<?php esc_attr_e( 'Rated 5 out of 5 on Trustpilot', 'sd-theme-2026' ); ?>" style="width:143px;height:auto"/></a></figure>
+<!-- wp:image {"metadata":{"name":"Star rating","bindings":{"url":{"source":"sd/trustpilot","args":{"key":"stars_image"}},"alt":{"source":"sd/trustpilot","args":{"key":"stars","prefix":"<?php echo esc_attr_x( 'Rated', 'precedes the Trustpilot star rating figure', 'sd-theme-2026' ); ?> ","suffix":" <?php echo esc_attr_x( 'out of 5 on Trustpilot', 'follows the Trustpilot star rating figure', 'sd-theme-2026' ); ?>"}}}},"width":"143px","sizeSlug":"full","linkDestination":"custom","className":"sd-trustpilot__stars"} -->
+<figure class="wp-block-image size-full is-resized sd-trustpilot__stars"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/stars/stars-0.svg' ) ); ?>" alt="<?php esc_attr_e( 'Trustpilot star rating', 'sd-theme-2026' ); ?>" style="width:143px;height:auto"/></a></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group -->
 
@@ -195,8 +206,8 @@
 <figure class="wp-block-image size-full is-resized sd-trustpilot__logo"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/trustpilot-logo.svg' ) ); ?>" alt="<?php esc_attr_e( 'Trustpilot', 'sd-theme-2026' ); ?>" style="width:100px;height:auto"/></a></figure>
 <!-- /wp:image -->
 
-<!-- wp:image {"width":"143px","sizeSlug":"full","linkDestination":"custom","className":"sd-trustpilot__stars","style":{"layout":{"selfStretch":"fixedNoShrink","flexSize":"120px"}}} -->
-<figure class="wp-block-image size-full is-resized sd-trustpilot__stars"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/stars/stars-5.svg' ) ); ?>" alt="<?php esc_attr_e( 'Rated 5 out of 5 on Trustpilot', 'sd-theme-2026' ); ?>" style="width:143px;height:auto"/></a></figure>
+<!-- wp:image {"metadata":{"name":"Star rating","bindings":{"url":{"source":"sd/trustpilot","args":{"key":"stars_image"}},"alt":{"source":"sd/trustpilot","args":{"key":"stars","prefix":"<?php echo esc_attr_x( 'Rated', 'precedes the Trustpilot star rating figure', 'sd-theme-2026' ); ?> ","suffix":" <?php echo esc_attr_x( 'out of 5 on Trustpilot', 'follows the Trustpilot star rating figure', 'sd-theme-2026' ); ?>"}}}},"width":"143px","sizeSlug":"full","linkDestination":"custom","className":"sd-trustpilot__stars","style":{"layout":{"selfStretch":"fixedNoShrink","flexSize":"120px"}}} -->
+<figure class="wp-block-image size-full is-resized sd-trustpilot__stars"><a href="https://www.trustpilot.com/review/southerndestinations.com" target="_blank" rel="noreferrer noopener"><img src="<?php echo esc_url( get_theme_file_uri( 'assets/images/trustpilot/stars/stars-0.svg' ) ); ?>" alt="<?php esc_attr_e( 'Trustpilot star rating', 'sd-theme-2026' ); ?>" style="width:143px;height:auto"/></a></figure>
 <!-- /wp:image --></div>
 <!-- /wp:group -->
 
