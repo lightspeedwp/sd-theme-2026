@@ -6,6 +6,17 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- **Theme images no longer load from the dev site once live.** ASD-32. 91
+  image URLs in 21 files (the footer, homepage, archive, search, 404 and brand
+  patterns, `parts/mobile-menu.html` and `assets/styles/core-group.css`) were
+  absolute links to `southerndestinations.lightspeedwp.dev`. The go-live
+  search-replace only rewrites the database, so they would have reached live
+  unchanged. They are now root-relative (`/wp-content/uploads/…`), which
+  resolves on whichever host serves the theme. All 42 images return 200 on dev.
+  AGENTS.md now states the rule and the check to run before a release.
+
 ### Changed
 
 - **Footer trust marks sit side by side under the logo.** ASD-41. BugHerd
