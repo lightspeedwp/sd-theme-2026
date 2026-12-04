@@ -181,9 +181,9 @@ sd-theme-2026/
   So an absolute dev-host URL in a pattern, part or stylesheet ships to live still pointing
   at dev. A root-relative path resolves on dev, live and local alike (local 404s only
   because media isn't synced). A `$sd_uploads`-style variable is no better: it's still a
-  hardcoded host, one indirection away. Check before a release:
-  `git grep 'lightspeedwp\.dev' -- ':!tests' ':!*.md' ':!.github' ':!.env.example' ':!playwright.config.js'`
-  must return nothing.
+  hardcoded host, one indirection away. `tests/unit/theme/uploads-urls.test.js` enforces
+  this in `npm run test:unit` (and CI): it fails on any uploads URL with a host, or any
+  mention of the dev host, in a shipped file.
 
 ### Styling lives in JSON (block & section styles)
 
