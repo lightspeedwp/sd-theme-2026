@@ -189,6 +189,13 @@
 				 * + spacing-30 gap + 160px TrustBox is about 272px, so the row sets
 				 * the stack's width and the 254px logo centres over it.
 				 *
+				 * The row wraps. The logo column is narrower than 272px from about
+				 * 1210px down to where the columns stack (167px at 782px), and a
+				 * row that can't wrap overflows it on both sides, cutting the badge
+				 * off at the left edge of the screen (measured on dev 2026-12-04).
+				 * Wrapping puts the badge centred above the TrustBox instead, at the
+				 * sizes the client approved. Zared's call, 2026-12-04.
+				 *
 				 * The TrustBox is the Mini the client sent (template
 				 * `53aa8807dec7e10d38f59f32`, BugHerd #24 and #25, email 2026-11-30,
 				 * resent 2026-12-03) in the default light theme: dark text, as on the
@@ -214,7 +221,7 @@
 				<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
 				<!-- /wp:spacer -->
 
-				<!-- wp:group {"metadata":{"name":"Trust Marks"},"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"center","verticalAlignment":"center"}} -->
+				<!-- wp:group {"metadata":{"name":"Trust Marks"},"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center","verticalAlignment":"center"}} -->
 				<div class="wp-block-group">
 					<!-- wp:image {"id":64289,"width":"90px","sizeSlug":"medium","linkDestination":"none"} -->
 					<figure class="wp-block-image size-medium is-resized"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2024/02/WAA-Tribe-Member-Badge-2024-34-white-300x300.png" alt="<?php esc_attr_e( 'We Are Africa — 2024 Tribe Member', 'sd-theme-2026' ); ?>" class="wp-image-64289" style="width:90px"/></figure>

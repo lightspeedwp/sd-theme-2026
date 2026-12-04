@@ -17,7 +17,9 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   stack" group. A 32px spacer, hidden on small and medium screens, drops the
   row a little below the logo, its foot just under the info@ line at 1440px. The badge
   leaves the Instagram column. This replaces the Trustpilot stack built from
-  the `sd/trustpilot` binding.
+  the `sd/trustpilot` binding. Where the logo column is narrower than the
+  row (below about 1210px, until the columns stack), the badge wraps above
+  the TrustBox instead of running off the left edge of the screen.
 - **Trustpilot returns to the "Why choose" band, on its own.** ASD-41. Client
   email 2026-12-03. `patterns/why-choose-sd.php` adds Trustpilot's TrustBox
   Mini, the client's code at 150px tall and full width, centred beneath the
