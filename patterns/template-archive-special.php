@@ -120,11 +120,11 @@
 	 * pages — see template-archive-destination.php for the reasoning on
 	 * `dimRatio`, the decorative `alt` and the flow-layout content group.
 	 *
-	 * The image is live's own `banner-specials-1920x454.jpg`, written out as a
-	 * literal uploads URL against the dev host: that is the one exception to
-	 * "no per-install values" in this theme, because the go-live deployment
-	 * runs a find-and-replace over the host and an indirection would still be
-	 * a hardcoded dev host, one step further away.
+	 * The image is live's own `banner-specials-1920x454.jpg`, written as a
+	 * root-relative uploads path (`/wp-content/uploads/…`) so it resolves on
+	 * whichever host serves the theme. The go-live search-replace rewrites the
+	 * database only, never theme files, so a host written here would reach
+	 * live unchanged. → AGENTS.md.
 	 *
 	 * The heading and the tagline are an ordinary `core/heading` and
 	 * `core/paragraph` carrying live's own wording. They were bound to Tour
@@ -141,8 +141,8 @@
 	 * `style.css`. `minHeight` stays at the 360px floor with the pattern.
 	 */
 	?>
-	<!-- wp:cover {"id":51767,"url":"https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/08/banner-specials-1920x454.jpg","alt":"","dimRatio":100,"overlayColor":"neutral-900","isUserOverlayColor":true,"minHeight":360,"minHeightUnit":"px","contentPosition":"bottom center","align":"full","className":"is-style-hero-banner","tagName":"section","metadata":{"name":"Banner"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"constrained"}} -->
-	<section class="wp-block-cover alignfull has-custom-content-position is-position-bottom-center is-style-hero-banner" style="min-height:360px"><span aria-hidden="true" class="wp-block-cover__background has-neutral-900-background-color has-background-dim-100 has-background-dim"></span><img class="wp-block-cover__image-background wp-image-51767" alt="" src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/08/banner-specials-1920x454.jpg" data-object-fit="cover"/><div class="wp-block-cover__inner-container">
+	<!-- wp:cover {"id":51767,"url":"/wp-content/uploads/2019/08/banner-specials-1920x454.jpg","alt":"","dimRatio":100,"overlayColor":"neutral-900","isUserOverlayColor":true,"minHeight":360,"minHeightUnit":"px","contentPosition":"bottom center","align":"full","className":"is-style-hero-banner","tagName":"section","metadata":{"name":"Banner"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"constrained"}} -->
+	<section class="wp-block-cover alignfull has-custom-content-position is-position-bottom-center is-style-hero-banner" style="min-height:360px"><span aria-hidden="true" class="wp-block-cover__background has-neutral-900-background-color has-background-dim-100 has-background-dim"></span><img class="wp-block-cover__image-background wp-image-51767" alt="" src="/wp-content/uploads/2019/08/banner-specials-1920x454.jpg" data-object-fit="cover"/><div class="wp-block-cover__inner-container">
 
 		<!-- wp:group {"metadata":{"name":"Banner Content"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"default"}} -->
 		<div class="wp-block-group alignwide">

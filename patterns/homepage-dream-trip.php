@@ -30,9 +30,9 @@
  * live's originals were the generic `path-1`/`mask-2`, which collide with any
  * other inline SVG on the page.
  *
- * The uploads URL is dev's, written literally as core writes asset URLs. The
- * go-live deployment runs a find-and-replace over the dev host by convention,
- * so it needs no code change and no indirection here.
+ * The uploads URL is root-relative (`/wp-content/uploads/…`), as
+ * patterns/footer.php explains. The go-live search-replace rewrites the
+ * database only, never theme files, so no host is written here.
  */
 
 ?>
@@ -40,7 +40,7 @@
 <section class="wp-block-group alignfull is-style-light-page-section"><!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|100"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignwide"><!-- wp:group {"metadata":{"name":"Intro"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|40"}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignwide"><!-- wp:image {"id":50292,"width":"300px","sizeSlug":"full","linkDestination":"none","align":"center","blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"small":true}}}}]}} -->
-<figure class="wp-block-image aligncenter size-full is-resized"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/home-intro-logo.svg" alt="" class="wp-image-50292" style="width:300px;height:auto"/></figure>
+<figure class="wp-block-image aligncenter size-full is-resized"><img src="/wp-content/uploads/2019/07/home-intro-logo.svg" alt="" class="wp-image-50292" style="width:300px;height:auto"/></figure>
 <!-- /wp:image -->
 
 <!-- wp:group {"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"constrained","contentSize":"1100px"}} -->

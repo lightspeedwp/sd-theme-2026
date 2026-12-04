@@ -176,10 +176,14 @@ sd-theme-2026/
   it by slug (`patterns/card-mega-menu.php` replaced `wp_block` 65890 this way).
   **Attachment IDs are the same too** — `"id":52466` and `wp-image-52466` survive only
   because dev is deployed to live wholesale.
-- **Uploads URLs are the exception to that**, and they are written out literally as core
-  writes asset URLs. The go-live deployment runs a find-and-replace over the dev host by
-  convention, so a `$sd_uploads`-style variable buys nothing — it was still a hardcoded dev
-  host, one indirection away.
+- **Uploads URLs are root-relative: `/wp-content/uploads/…`, never `https://<host>/…`.**
+  The go-live search-replace rewrites the **database only**; it never touches theme files.
+  So an absolute dev-host URL in a pattern, part or stylesheet ships to live still pointing
+  at dev. A root-relative path resolves on dev, live and local alike (local 404s only
+  because media isn't synced). A `$sd_uploads`-style variable is no better: it's still a
+  hardcoded host, one indirection away. `tests/unit/theme/uploads-urls.test.js` enforces
+  this in `npm run test:unit` (and CI): it fails on any uploads URL with a host, or any
+  mention of the dev host, in a shipped file.
 
 ### Styling lives in JSON (block & section styles)
 

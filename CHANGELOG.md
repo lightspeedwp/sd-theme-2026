@@ -19,6 +19,13 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   widget's own `data-style-*` sizes, so the test doesn't depend on the
   third-party script. Forcing the row back to `nowrap` fails it at 782,
   1024 and 1200px.
+- 🧪 **A unit test keeps uploads URLs root-relative.** ASD-32.
+  `tests/unit/theme/uploads-urls.test.js` reads every file the theme ships
+  (patterns, parts, templates, style variations, stylesheets, scripts,
+  `inc/`, `functions.php` and `theme.json`) and fails on any uploads URL that
+  names a host, or any mention of the dev host. It replaces the manual
+  pre-release `git grep` in AGENTS.md and runs with `npm run test:unit` in CI.
+  Run against v1.0.0's footer, it fails on each of that file's dev-host lines.
 
 ### Changed
 
@@ -46,6 +53,17 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
   It was a hard-coded `stars-5.svg` with alt text "Rated 5 out of 5 on
   Trustpilot", carried over from live. With an empty cache it falls back to
   the grey `stars-0.svg`.
+
+### Fixed
+
+- **Theme images no longer load from the dev site once live.** ASD-32. 91
+  image URLs in 21 files (the footer, homepage, archive, search, 404 and brand
+  patterns, `parts/mobile-menu.html` and `assets/styles/core-group.css`) were
+  absolute links to `southerndestinations.lightspeedwp.dev`. The go-live
+  search-replace only rewrites the database, so they would have reached live
+  unchanged. They are now root-relative (`/wp-content/uploads/…`), which
+  resolves on whichever host serves the theme. All 42 images return 200 on dev.
+  AGENTS.md now states the rule, and a unit test enforces it (see Added).
 
 ## [1.0.0] - 2026-11-19
 

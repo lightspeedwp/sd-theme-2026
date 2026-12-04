@@ -77,15 +77,15 @@
  * real media, it is deployed to live wholesale, and local only ever needs the
  * images to render.
  *
- * So the URLs are dev's, written out plainly. Local pulls them straight from dev
- * — no seeding step, no per-environment resolution, nothing to keep in sync —
- * and the editor shows the images to anyone opening the pattern anywhere.
+ * So the URLs are root-relative uploads paths (`/wp-content/uploads/…`), with no
+ * host. They resolve against whichever site serves the theme: dev's media on
+ * dev, live's after the deploy. There is no seeding step and nothing to keep in
+ * sync. Local 404s on them only because media isn't synced there.
  *
- * They are written literally, as core writes asset URLs, and the go-live
- * deployment runs a find-and-replace over the dev host by convention — so they
- * need no code change and no indirection here. The one copy that replace will
- * not reach is in assets/styles/core-group.css, which carries the mobile
- * photograph's media query; check that file in the same pass.
+ * Never write a host into them. The go-live search-replace rewrites the
+ * database only, never theme files, so a full URL here would reach live still
+ * pointing at dev. The same rule covers assets/styles/core-group.css, which
+ * carries the mobile photograph's media query. → AGENTS.md.
  */
 
 /*
@@ -124,7 +124,7 @@
 	 * here, and only because only the block can carry it.
 	 */
 	?>
-	<!-- wp:group {"metadata":{"name":"Footer Widgets","description":"Live's #footer-widgets — four columns over the sunset photograph."},"align":"full","className":"is-style-site-footer","style":{"spacing":{"blockGap":"var:preset|spacing|50"},"background":{"backgroundImage":{"url":"https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2026/08/footer-bg.jpg"},"backgroundPosition":"50% 100%","backgroundRepeat":"no-repeat","backgroundSize":"cover"}},"layout":{"type":"constrained"}} -->
+	<!-- wp:group {"metadata":{"name":"Footer Widgets","description":"Live's #footer-widgets — four columns over the sunset photograph."},"align":"full","className":"is-style-site-footer","style":{"spacing":{"blockGap":"var:preset|spacing|50"},"background":{"backgroundImage":{"url":"/wp-content/uploads/2026/08/footer-bg.jpg"},"backgroundPosition":"50% 100%","backgroundRepeat":"no-repeat","backgroundSize":"cover"}},"layout":{"type":"constrained"}} -->
 	<div class="wp-block-group alignfull is-style-site-footer">
 
 		<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"top":"var:preset|spacing|50","left":"var:preset|spacing|50"}}}} -->
@@ -158,7 +158,7 @@
 				<!-- wp:group {"metadata":{"name":"Brand stack","description":"As wide as the logo, so the Trust Marks row centres under it."},"style":{"spacing":{"blockGap":"var:preset|spacing|30"},"layout":{"selfStretch":"fit"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"center"}} -->
 				<div class="wp-block-group">
 				<!-- wp:image {"id":50258,"width":"254px","sizeSlug":"full","linkDestination":"none"} -->
-				<figure class="wp-block-image size-full is-resized"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/footer-logo.svg" alt="<?php esc_attr_e( 'Southern Destinations — Journeys with Imagination', 'sd-theme-2026' ); ?>" class="wp-image-50258" style="width:254px"/></figure>
+				<figure class="wp-block-image size-full is-resized"><img src="/wp-content/uploads/2019/07/footer-logo.svg" alt="<?php esc_attr_e( 'Southern Destinations — Journeys with Imagination', 'sd-theme-2026' ); ?>" class="wp-image-50258" style="width:254px"/></figure>
 				<!-- /wp:image -->
 
 				<?php
@@ -224,7 +224,7 @@
 				<!-- wp:group {"metadata":{"name":"Trust Marks"},"style":{"spacing":{"blockGap":"var:preset|spacing|30"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center","verticalAlignment":"center"}} -->
 				<div class="wp-block-group">
 					<!-- wp:image {"id":64289,"width":"90px","sizeSlug":"medium","linkDestination":"none"} -->
-					<figure class="wp-block-image size-medium is-resized"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2024/02/WAA-Tribe-Member-Badge-2024-34-white-300x300.png" alt="<?php esc_attr_e( 'We Are Africa — 2024 Tribe Member', 'sd-theme-2026' ); ?>" class="wp-image-64289" style="width:90px"/></figure>
+					<figure class="wp-block-image size-medium is-resized"><img src="/wp-content/uploads/2024/02/WAA-Tribe-Member-Badge-2024-34-white-300x300.png" alt="<?php esc_attr_e( 'We Are Africa — 2024 Tribe Member', 'sd-theme-2026' ); ?>" class="wp-image-64289" style="width:90px"/></figure>
 					<!-- /wp:image -->
 
 					<!-- wp:html -->
@@ -359,31 +359,31 @@
 				<!-- wp:group {"metadata":{"name":"Instagram Grid"},"style":{"spacing":{"blockGap":"var:preset|spacing|10"}},"layout":{"type":"grid","columnCount":3}} -->
 				<div class="wp-block-group">
 					<!-- wp:image {"id":50259,"width":"83px","height":"83px","scale":"cover","sizeSlug":"full","linkDestination":"custom"} -->
-					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/instagram-1.jpg" alt="<?php esc_attr_e( 'Palm trees silhouetted against an orange sunset over open plains', 'sd-theme-2026' ); ?>" class="wp-image-50259" style="object-fit:cover;width:83px;height:83px"/></a></figure>
+					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="/wp-content/uploads/2019/07/instagram-1.jpg" alt="<?php esc_attr_e( 'Palm trees silhouetted against an orange sunset over open plains', 'sd-theme-2026' ); ?>" class="wp-image-50259" style="object-fit:cover;width:83px;height:83px"/></a></figure>
 					<!-- /wp:image -->
 					<!-- wp:image {"id":50260,"width":"83px","height":"83px","scale":"cover","sizeSlug":"full","linkDestination":"custom"} -->
-					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/instagram-2.jpg" alt="<?php esc_attr_e( 'A river winding in tight bends through a green floodplain, seen from the air', 'sd-theme-2026' ); ?>" class="wp-image-50260" style="object-fit:cover;width:83px;height:83px"/></a></figure>
+					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="/wp-content/uploads/2019/07/instagram-2.jpg" alt="<?php esc_attr_e( 'A river winding in tight bends through a green floodplain, seen from the air', 'sd-theme-2026' ); ?>" class="wp-image-50260" style="object-fit:cover;width:83px;height:83px"/></a></figure>
 					<!-- /wp:image -->
 					<!-- wp:image {"id":50261,"width":"83px","height":"83px","scale":"cover","sizeSlug":"full","linkDestination":"custom"} -->
-					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/instagram-3.jpg" alt="<?php esc_attr_e( 'Guides poling mokoro dugout canoes along a reed-lined channel', 'sd-theme-2026' ); ?>" class="wp-image-50261" style="object-fit:cover;width:83px;height:83px"/></a></figure>
+					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="/wp-content/uploads/2019/07/instagram-3.jpg" alt="<?php esc_attr_e( 'Guides poling mokoro dugout canoes along a reed-lined channel', 'sd-theme-2026' ); ?>" class="wp-image-50261" style="object-fit:cover;width:83px;height:83px"/></a></figure>
 					<!-- /wp:image -->
 					<!-- wp:image {"id":50262,"width":"83px","height":"83px","scale":"cover","sizeSlug":"full","linkDestination":"custom"} -->
-					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/instagram-4.jpg" alt="<?php esc_attr_e( 'A lioness grooming her cub', 'sd-theme-2026' ); ?>" class="wp-image-50262" style="object-fit:cover;width:83px;height:83px"/></a></figure>
+					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="/wp-content/uploads/2019/07/instagram-4.jpg" alt="<?php esc_attr_e( 'A lioness grooming her cub', 'sd-theme-2026' ); ?>" class="wp-image-50262" style="object-fit:cover;width:83px;height:83px"/></a></figure>
 					<!-- /wp:image -->
 					<!-- wp:image {"id":50263,"width":"83px","height":"83px","scale":"cover","sizeSlug":"full","linkDestination":"custom"} -->
-					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/instagram-5.jpg" alt="<?php esc_attr_e( 'A hot-air balloon drifting over red desert dunes', 'sd-theme-2026' ); ?>" class="wp-image-50263" style="object-fit:cover;width:83px;height:83px"/></a></figure>
+					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="/wp-content/uploads/2019/07/instagram-5.jpg" alt="<?php esc_attr_e( 'A hot-air balloon drifting over red desert dunes', 'sd-theme-2026' ); ?>" class="wp-image-50263" style="object-fit:cover;width:83px;height:83px"/></a></figure>
 					<!-- /wp:image -->
 					<!-- wp:image {"id":50264,"width":"83px","height":"83px","scale":"cover","sizeSlug":"full","linkDestination":"custom"} -->
-					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/instagram-6.jpg" alt="<?php esc_attr_e( 'A malachite kingfisher perched on a reed', 'sd-theme-2026' ); ?>" class="wp-image-50264" style="object-fit:cover;width:83px;height:83px"/></a></figure>
+					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="/wp-content/uploads/2019/07/instagram-6.jpg" alt="<?php esc_attr_e( 'A malachite kingfisher perched on a reed', 'sd-theme-2026' ); ?>" class="wp-image-50264" style="object-fit:cover;width:83px;height:83px"/></a></figure>
 					<!-- /wp:image -->
 					<!-- wp:image {"id":50265,"width":"83px","height":"83px","scale":"cover","sizeSlug":"full","linkDestination":"custom"} -->
-					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/instagram-7.jpg" alt="<?php esc_attr_e( 'Table Mountain and the Cape Town coastline seen from the sea', 'sd-theme-2026' ); ?>" class="wp-image-50265" style="object-fit:cover;width:83px;height:83px"/></a></figure>
+					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="/wp-content/uploads/2019/07/instagram-7.jpg" alt="<?php esc_attr_e( 'Table Mountain and the Cape Town coastline seen from the sea', 'sd-theme-2026' ); ?>" class="wp-image-50265" style="object-fit:cover;width:83px;height:83px"/></a></figure>
 					<!-- /wp:image -->
 					<!-- wp:image {"id":50266,"width":"83px","height":"83px","scale":"cover","sizeSlug":"full","linkDestination":"custom"} -->
-					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/instagram-8.jpg" alt="<?php esc_attr_e( 'A rainbow arching through the spray of Victoria Falls', 'sd-theme-2026' ); ?>" class="wp-image-50266" style="object-fit:cover;width:83px;height:83px"/></a></figure>
+					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="/wp-content/uploads/2019/07/instagram-8.jpg" alt="<?php esc_attr_e( 'A rainbow arching through the spray of Victoria Falls', 'sd-theme-2026' ); ?>" class="wp-image-50266" style="object-fit:cover;width:83px;height:83px"/></a></figure>
 					<!-- /wp:image -->
 					<!-- wp:image {"id":50267,"width":"83px","height":"83px","scale":"cover","sizeSlug":"full","linkDestination":"custom"} -->
-					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/instagram-9.jpg" alt="<?php esc_attr_e( 'An elephant walking across pale desert sand', 'sd-theme-2026' ); ?>" class="wp-image-50267" style="object-fit:cover;width:83px;height:83px"/></a></figure>
+					<figure class="wp-block-image size-full is-resized"><a href="https://www.instagram.com/southerndestinations/" target="_blank" rel="noreferrer noopener"><img src="/wp-content/uploads/2019/07/instagram-9.jpg" alt="<?php esc_attr_e( 'An elephant walking across pale desert sand', 'sd-theme-2026' ); ?>" class="wp-image-50267" style="object-fit:cover;width:83px;height:83px"/></a></figure>
 					<!-- /wp:image -->
 				</div>
 				<!-- /wp:group -->

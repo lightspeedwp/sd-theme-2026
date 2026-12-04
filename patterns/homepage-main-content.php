@@ -49,10 +49,9 @@
  */
 
 /*
- * Dev uploads URLs, written out plainly — the same deliberate exception that
- * patterns/footer.php makes and documents at length. The go-live deployment runs
- * a find-and-replace over the dev host by convention, so they need no code
- * change and no indirection here.
+ * Root-relative uploads paths (`/wp-content/uploads/…`), as patterns/footer.php
+ * explains. The go-live search-replace rewrites the database only, never theme
+ * files, so no host is written here.
  */
 
 /*
@@ -107,7 +106,7 @@
 ?>
 <!-- wp:group {"metadata":{"name":"Homepage - Main content"},"align":"wide","className":"is-style-light-page-section","style":{"spacing":{"blockGap":"var:preset|spacing|0","padding":{"right":"var:preset|spacing|0","left":"var:preset|spacing|0"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignwide is-style-light-page-section" style="padding-right:var(--wp--preset--spacing--0);padding-left:var(--wp--preset--spacing--0)">
-	<!-- wp:group {"metadata":{"name":"Explore the destinations"},"align":"wide","style":{"background":{"backgroundImage":{"url":"https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/08/home-explore-bg-img.jpg","source":"file"},"backgroundSize":"cover"}},"layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"small":true}}}}]}} -->
+	<!-- wp:group {"metadata":{"name":"Explore the destinations"},"align":"wide","style":{"background":{"backgroundImage":{"url":"/wp-content/uploads/2019/08/home-explore-bg-img.jpg","source":"file"},"backgroundSize":"cover"}},"layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"small":true}}}}]}} -->
 	<div class="wp-block-group alignwide">
 		<!-- wp:columns {"align":"wide"} -->
 		<div class="wp-block-columns alignwide">
@@ -155,7 +154,7 @@
 	<!-- wp:group {"metadata":{"name":"Explore the destinations (mobile)"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30","padding":{"right":"var:preset|spacing|20","bottom":"var:preset|spacing|60","left":"var:preset|spacing|20"}}},"layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"large":true,"medium":true}}}}]}} -->
 	<div class="wp-block-group alignwide" style="padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--20)">
 		<!-- wp:image {"id":51416,"aspectRatio":"16/7","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-		<figure class="wp-block-image size-full"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/08/home-explore-bg-img.jpg" alt="" class="wp-image-51416" style="aspect-ratio:16/7;object-fit:cover"/></figure>
+		<figure class="wp-block-image size-full"><img src="/wp-content/uploads/2019/08/home-explore-bg-img.jpg" alt="" class="wp-image-51416" style="aspect-ratio:16/7;object-fit:cover"/></figure>
 		<!-- /wp:image -->
 
 		<!-- wp:group {"metadata":{"name":"Copy"},"style":{"spacing":{"blockGap":"var:preset|spacing|20","padding":{"right":"var:preset|spacing|30","left":"var:preset|spacing|30"}}},"layout":{"type":"constrained"}} -->
@@ -188,7 +187,7 @@
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:group {"metadata":{"name":"Review lodges and camps"},"align":"wide","style":{"background":{"backgroundImage":{"url":"https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/08/home-accommodation-bg-img.jpg","source":"file"},"backgroundSize":"cover"}},"layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"small":true}}}}]}} -->
+	<!-- wp:group {"metadata":{"name":"Review lodges and camps"},"align":"wide","style":{"background":{"backgroundImage":{"url":"/wp-content/uploads/2019/08/home-accommodation-bg-img.jpg","source":"file"},"backgroundSize":"cover"}},"layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"small":true}}}}]}} -->
 	<div class="wp-block-group alignwide">
 		<!-- wp:columns {"align":"wide"} -->
 		<div class="wp-block-columns alignwide">
@@ -236,7 +235,7 @@
 	<!-- wp:group {"metadata":{"name":"Review lodges and camps (mobile)"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30","padding":{"right":"var:preset|spacing|20","bottom":"var:preset|spacing|60","left":"var:preset|spacing|20"}}},"layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"large":true,"medium":true}}}}]}} -->
 	<div class="wp-block-group alignwide" style="padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--20)">
 		<!-- wp:image {"id":51413,"aspectRatio":"16/7","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-		<figure class="wp-block-image size-full"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/08/home-accommodation-bg-img.jpg" alt="" class="wp-image-51413" style="aspect-ratio:16/7;object-fit:cover"/></figure>
+		<figure class="wp-block-image size-full"><img src="/wp-content/uploads/2019/08/home-accommodation-bg-img.jpg" alt="" class="wp-image-51413" style="aspect-ratio:16/7;object-fit:cover"/></figure>
 		<!-- /wp:image -->
 
 		<!-- wp:group {"metadata":{"name":"Copy"},"style":{"spacing":{"blockGap":"var:preset|spacing|20","padding":{"right":"var:preset|spacing|30","left":"var:preset|spacing|30"}}},"layout":{"type":"constrained"}} -->
@@ -269,7 +268,7 @@
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:group {"metadata":{"name":"Choose your safari"},"align":"wide","style":{"background":{"backgroundImage":{"url":"https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/08/home-experience-bg-img.jpg","source":"file"},"backgroundSize":"cover"}},"layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"small":true}}}}]}} -->
+	<!-- wp:group {"metadata":{"name":"Choose your safari"},"align":"wide","style":{"background":{"backgroundImage":{"url":"/wp-content/uploads/2019/08/home-experience-bg-img.jpg","source":"file"},"backgroundSize":"cover"}},"layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"small":true}}}}]}} -->
 	<div class="wp-block-group alignwide">
 		<!-- wp:columns {"align":"wide"} -->
 		<div class="wp-block-columns alignwide">
@@ -317,7 +316,7 @@
 	<!-- wp:group {"metadata":{"name":"Choose your safari (mobile)"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30","padding":{"right":"var:preset|spacing|20","bottom":"var:preset|spacing|60","left":"var:preset|spacing|20"}}},"layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"large":true,"medium":true}}}}]}} -->
 	<div class="wp-block-group alignwide" style="padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--20)">
 		<!-- wp:image {"id":51415,"aspectRatio":"16/7","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-		<figure class="wp-block-image size-full"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/08/home-experience-bg-img.jpg" alt="" class="wp-image-51415" style="aspect-ratio:16/7;object-fit:cover"/></figure>
+		<figure class="wp-block-image size-full"><img src="/wp-content/uploads/2019/08/home-experience-bg-img.jpg" alt="" class="wp-image-51415" style="aspect-ratio:16/7;object-fit:cover"/></figure>
 		<!-- /wp:image -->
 
 		<!-- wp:group {"metadata":{"name":"Copy"},"style":{"spacing":{"blockGap":"var:preset|spacing|20","padding":{"right":"var:preset|spacing|30","left":"var:preset|spacing|30"}}},"layout":{"type":"constrained"}} -->
@@ -350,7 +349,7 @@
 	</div>
 	<!-- /wp:group -->
 
-	<!-- wp:group {"metadata":{"name":"Ask us"},"align":"wide","style":{"background":{"backgroundImage":{"url":"https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/08/home-dream-trip-bg-img.jpg","source":"file"},"backgroundSize":"cover"}},"layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"small":true}}}}]}} -->
+	<!-- wp:group {"metadata":{"name":"Ask us"},"align":"wide","style":{"background":{"backgroundImage":{"url":"/wp-content/uploads/2019/08/home-dream-trip-bg-img.jpg","source":"file"},"backgroundSize":"cover"}},"layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"small":true}}}}]}} -->
 	<div class="wp-block-group alignwide">
 		<!-- wp:columns {"align":"wide"} -->
 		<div class="wp-block-columns alignwide">
@@ -386,7 +385,7 @@
 	<!-- wp:group {"metadata":{"name":"Ask us (mobile)"},"align":"wide","style":{"spacing":{"blockGap":"var:preset|spacing|30","padding":{"right":"var:preset|spacing|20","bottom":"var:preset|spacing|60","left":"var:preset|spacing|20"}}},"layout":{"type":"constrained"},"blockVisibility":{"controlSets":[{"id":1,"enable":true,"controls":{"screenSize":{"hideOnScreenSize":{"large":true,"medium":true}}}}]}} -->
 	<div class="wp-block-group alignwide" style="padding-right:var(--wp--preset--spacing--20);padding-bottom:var(--wp--preset--spacing--60);padding-left:var(--wp--preset--spacing--20)">
 		<!-- wp:image {"id":51414,"aspectRatio":"16/7","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->
-		<figure class="wp-block-image size-full"><img src="https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/08/home-dream-trip-bg-img.jpg" alt="" class="wp-image-51414" style="aspect-ratio:16/7;object-fit:cover"/></figure>
+		<figure class="wp-block-image size-full"><img src="/wp-content/uploads/2019/08/home-dream-trip-bg-img.jpg" alt="" class="wp-image-51414" style="aspect-ratio:16/7;object-fit:cover"/></figure>
 		<!-- /wp:image -->
 
 		<!-- wp:group {"metadata":{"name":"Copy"},"style":{"spacing":{"blockGap":"var:preset|spacing|20","padding":{"right":"var:preset|spacing|30","left":"var:preset|spacing|30"}}},"layout":{"type":"constrained"}} -->

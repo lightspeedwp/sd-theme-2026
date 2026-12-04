@@ -79,17 +79,16 @@
  * when a rendered `core/html` block contains `trustpilot-widget`. Without the
  * script the box falls back to the plain Trustpilot link inside it.
  *
- * The uploads URLs are dev's, the same deliberate exception patterns/footer.php
- * documents at length, and they are written literally as core writes asset URLs.
- * The go-live deployment runs a find-and-replace over the dev host by
- * convention, so they need no code change and no indirection here.
+ * The uploads URLs are root-relative (`/wp-content/uploads/…`), as
+ * patterns/footer.php explains. The go-live search-replace rewrites the
+ * database only, never theme files, so no host is written here.
  *
  * The three value columns are written out in full rather than looped: a pattern
  * is block markup, and core's patterns hold no loops.
  */
 
 ?>
-<!-- wp:group {"tagName":"section","metadata":{"name":"Why choose Southern Destinations"},"align":"full","className":"is-style-light-page-section","style":{"background":{"backgroundImage":{"url":"https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2019/07/home-why-choose-sd-bg-img.jpg","source":"file"},"backgroundSize":"cover"},"spacing":{"padding":{"top":"var:preset|spacing|100","bottom":"var:preset|spacing|100"},"blockGap":"var:preset|spacing|60"}},"backgroundColor":"primary-500","layout":{"type":"constrained"}} -->
+<!-- wp:group {"tagName":"section","metadata":{"name":"Why choose Southern Destinations"},"align":"full","className":"is-style-light-page-section","style":{"background":{"backgroundImage":{"url":"/wp-content/uploads/2019/07/home-why-choose-sd-bg-img.jpg","source":"file"},"backgroundSize":"cover"},"spacing":{"padding":{"top":"var:preset|spacing|100","bottom":"var:preset|spacing|100"},"blockGap":"var:preset|spacing|60"}},"backgroundColor":"primary-500","layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull is-style-light-page-section has-primary-500-background-color has-background" style="padding-top:var(--wp--preset--spacing--100);padding-bottom:var(--wp--preset--spacing--100)">
 
 	<!-- wp:heading {"textAlign":"center","className":"is-style-section-title","style":{"elements":{"link":{"color":{"text":"var:preset|color|base"}}}},"textColor":"base","anchor":"h-why-choose-southern-destinations"} -->
