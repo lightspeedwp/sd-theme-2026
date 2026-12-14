@@ -1,0 +1,35 @@
+# Files a release artefact must not ship: development, test, agent and
+# tooling files. The ls-hosting deploy-code build reads this list (WP-CLI
+# dist-archive format). Runtime files and the shipped docs (readme.txt,
+# README.md, CHANGELOG.md, LICENSE) stay in.
+/.claude/
+/.specify/
+/specs/
+/tests/
+/AGENTS.md
+/CLAUDE.md
+/CONTRIBUTING.md
+/DESIGN.md
+/PATTERNS.md
+/style.md
+/.coderabbit.yml
+/.env
+/.env.example
+/.gitignore
+/.markdownlint.json
+/.markdownlintignore
+/.nvmrc
+/.phpcs.xml.dist
+/.phpunit.result.cache
+/.stylelintignore
+/.stylelintrc.json
+/composer.json
+/composer.lock
+/eslint.config.cjs
+/package.json
+/package-lock.json
+/phpstan.neon.dist
+/phpunit.xml.dist
+/playwright.config.js
+/vitest.config.mjs
+.DS_Store
