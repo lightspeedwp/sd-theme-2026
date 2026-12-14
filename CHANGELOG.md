@@ -6,6 +6,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-14
+
 ### Changed
 
 - 📞 **The call-us CTAs show the New York number.** ASD-32. The five CTA
