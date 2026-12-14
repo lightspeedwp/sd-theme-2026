@@ -6,6 +6,8 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-14
+
 ### Added
 
 - 📦 **Release artefacts ship runtime files only.** ASD-32. A new
