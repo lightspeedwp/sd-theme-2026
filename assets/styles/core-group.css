@@ -995,7 +995,7 @@
 @media (max-width: 600px) {
 
 	.is-style-site-footer {
-		background-image: url(https://southerndestinations.lightspeedwp.dev/wp-content/uploads/2026/08/mobile-footer-bg-img.jpg) !important;
+		background-image: url(/wp-content/uploads/2026/08/mobile-footer-bg-img.jpg) !important;
 		background-position: 50% 0% !important;
 	}
 }
