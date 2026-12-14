@@ -83,14 +83,12 @@
  *
  * ## Two things flagged rather than decided
  *
- *  - ⚠️ **The US number here is not the one the rest of the theme uses.** Live
- *    hardcodes `+1-844-292-8240` in this one function — a US toll-free line.
- *    Everywhere else, including six other places on this same live page, it is
- *    `+1 646-906-8113`, and that is what parts/dropdown-call-us.html,
- *    patterns/footer.php and patterns/homepage-lets-make-it-happen.php all
- *    carry. Live's own string is ported here rather than harmonised, because a
- *    toll-free number on a high-intent enquiry CTA may well be deliberate and
- *    content is migrated, not rewritten. It is one line to change if it is not.
+ *  - **The US number is the New York desk, `+1 646-906-8113`.** Live's
+ *    `sd_call_info_section()` hardcoded the toll-free `+1-844-292-8240` here,
+ *    and the port kept it in case it was deliberate. It was not: the client
+ *    asked for the New York number on 14 December 2026 (ASD-32), so this band now
+ *    matches parts/dropdown-call-us.html, patterns/footer.php and
+ *    patterns/homepage-lets-make-it-happen.php.
  *  - The **"Send us an Email" button opens the enquiry modal** —
  *    `href="#to-modal-modal-enquiry"`, which resolves to
  *    parts/modal-enquiry.html. This is the canonical account of that action;
@@ -147,7 +145,7 @@
 				<!-- /wp:outermost/icon-block -->
 
 				<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|neutral-700"}}}},"textColor":"neutral-700","fontSize":"400"} -->
-				<p class="has-neutral-700-color has-text-color has-link-color has-400-font-size"><a href="tel:+18442928240">+1-844-292-8240</a></p>
+				<p class="has-neutral-700-color has-text-color has-link-color has-400-font-size"><a href="tel:+16469068113">+1 646-906-8113</a></p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->
