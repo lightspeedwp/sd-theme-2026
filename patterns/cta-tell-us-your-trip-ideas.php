@@ -60,7 +60,7 @@
 				<!-- /wp:outermost/icon-block -->
 
 				<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|neutral-700"}}}},"textColor":"neutral-700","fontSize":"400"} -->
-				<p class="has-neutral-700-color has-text-color has-link-color has-400-font-size"><a href="tel:+18442928240">+1-844-292-8240</a></p>
+				<p class="has-neutral-700-color has-text-color has-link-color has-400-font-size"><a href="tel:+16469068113">+1 646-906-8113</a></p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->
