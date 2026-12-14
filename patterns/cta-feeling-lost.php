@@ -19,8 +19,8 @@
  * what it replaces (`sd_call_info_section()`, drawn by
  * sd-lsx-child/includes/template-tags.php:467), why the ground is
  * `is-style-tinted-page-section`, why the heading is `is-style-script-accent` in
- * brand-500, why the US number here is the toll-free `+1-844-292-8240` rather
- * than the `+1 646-906-8113` the rest of the theme carries, why the button is a
+ * brand-500, why the US number is the New York desk `+1 646-906-8113` (it was
+ * the toll-free line until the client asked on 14 December 2026), why the button is a
  * plain `core/button` pointing at `#to-modal-modal-enquiry`, and why the phone
  * SVG is written out per office instead of looped. **Read that file, not this
  * one** — none of it is repeated here.
@@ -63,7 +63,7 @@
 				<!-- /wp:outermost/icon-block -->
 
 				<!-- wp:paragraph {"style":{"elements":{"link":{"color":{"text":"var:preset|color|neutral-700"}}}},"textColor":"neutral-700","fontSize":"400"} -->
-				<p class="has-neutral-700-color has-text-color has-link-color has-400-font-size"><a href="tel:+18442928240">+1-844-292-8240</a></p>
+				<p class="has-neutral-700-color has-text-color has-link-color has-400-font-size"><a href="tel:+16469068113">+1 646-906-8113</a></p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->

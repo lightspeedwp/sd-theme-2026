@@ -6,6 +6,17 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Changed
+
+- 📞 **The call-us CTAs show the New York number.** ASD-32. The five CTA
+  bands (`cta-not-sure-where-to-go`, `cta-tell-us-your-trip-ideas`,
+  `cta-inspired-by-this-property`, `cta-like-what-you-see` and
+  `cta-feeling-lost`) carried the toll-free `+1-844-292-8240` ported from
+  live. At the client's request (14 December 2026) they now show
+  `+1 646-906-8113`, as the call-us dropdown, footer and homepage already did.
+  That covers every single and archive template that includes them, including
+  the tour template.
+
 ## [1.0.1] - 2026-12-14
 
 ### Added

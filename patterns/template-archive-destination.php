@@ -395,8 +395,8 @@
 	 *
 	 * ⚠️ The `archive-destination` override these came from held an **inline
 	 * expansion** of the CTA, not a reference, and that expansion was stale: it
-	 * carried `+1 646-906-8113` (the New York desk) where the pattern carries
-	 * `+1-844-292-8240` (the toll-free line the pattern's own note explains),
+	 * carried `+1 646-906-8113` (the New York desk) where the pattern then carried
+	 * the toll-free `+1-844-292-8240` (both now carry the New York desk, ASD-32),
 	 * laid the two offices out as `core/columns` rather than a centred flex row,
 	 * and coloured the glyph and number primary-600 rather than neutral-700.
 	 * The maintained pattern is required here instead, so this page shows the
