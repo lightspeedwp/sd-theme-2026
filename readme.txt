@@ -4,7 +4,7 @@ Contributors: lightspeedwp
 Requires at least: 6.9
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Tags: block-patterns, block-styles, custom-logo, custom-menu, editor-style, featured-images, full-site-editing, full-width-template, rtl-language-support, template-editing, translation-ready, wide-blocks
@@ -18,6 +18,9 @@ The theme carries design only: theme.json tokens, block and section styles, patt
 Post types for Accommodation, Destination and Tour are supplied by the LSX Tour Operator plugin; the theme provides their templates and patterns.
 
 == Changelog ==
+
+= 1.0.3 =
+* Release packaging only: a .distignore keeps tests, specs and tooling out of the release, so 1.0.2's call-us number fix can be deployed. Full notes are in CHANGELOG.md.
 
 = 1.0.2 =
 * The call-us CTAs show the New York number (+1 646-906-8113) instead of the toll-free line, at the client's request. Full notes are in CHANGELOG.md.
