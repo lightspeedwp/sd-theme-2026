@@ -323,24 +323,6 @@ body.rtl .wp-block-navigation__responsive-container.is-menu-open .wp-block-navig
 	right: var(--wp--preset--spacing--20);
 }
 
-/* The open overlay reads left to right, whatever side the toggle sits on.
-   ---------------------------------------------------------------------------
-   The mobile nav is `justifyContent: right` so the toggle sits at the bar's
-   right edge. From WordPress 7.2 that class (`items-justified-right`) also sets
-   `--navigation-layout-text-align: end`, and core aligns the open overlay's
-   content and every vertical nav with it. The custom property inherits into the
-   `sd-mobile-menu` part, so the logo, the Specials row and the Call Us numbers
-   all went to the right, while the submenu rows (which are flex) did not.
-   Seen on live 2026-12-15, the day after it went to 7.2. Local was on 7.1.3,
-   which has no such rule, so it never showed in testing.
-
-   The property is reset rather than `text-align` itself, because the nested
-   vertical nav inside the part re-reads the property and would turn right
-   again below any `text-align` set higher up. */
-.is-style-mobile-navigation .wp-block-navigation__responsive-container {
-	--navigation-layout-text-align: start;
-}
-
 /* No hairline under the top-level rows.
    ---------------------------------------------------------------------------
    The variation's hairline is on `core/navigation-link`, and Specials is the only
