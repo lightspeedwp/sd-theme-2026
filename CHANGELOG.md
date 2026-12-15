@@ -6,6 +6,15 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- 📱 **The open mobile menu lines up on the left again.** ASD-80. From
+  WordPress 7.2, the right-justified mobile nav passes `text-align: end` into
+  the overlay. The logo, the Specials row and the Call Us numbers sat on the
+  right on live. `assets/styles/core-navigation.css` resets
+  `--navigation-layout-text-align` inside the overlay; the toggle stays on the
+  right.
+
 ## [1.0.3] - 2026-12-14
 
 ### Added
