@@ -6,6 +6,23 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-16
+
+### Changed
+
+- 🧰 **Harness dependencies and CI actions refreshed; the npm audit is
+  clean.** `@wordpress/scripts` 36 → 37 (which removes every high and
+  critical advisory from the dev toolchain), `@wordpress/stylelint-config`
+  is now a direct dev dependency because `.stylelintrc.json` extends it,
+  `axe-core` 4.14.1 and `jsdom` 30.1.3, and `overrides` pin the remaining
+  transitive advisories to their patched versions (`markdownlint-cli`
+  0.50.1, `npm-packlist` 11.3.2, `katex` 0.19.1, `css-select` 7.0.0,
+  `css-what` 8.1.0, `svgo` 4.1.0). `composer.lock` takes the available
+  minors (PHPStan 2.4.0, phpstan-wordpress 2.0.5, WordPress stubs 7.2.0,
+  wp-phpunit 7.2.0). `.nvmrc` moves to Node 26, the PHP syntax matrix
+  gains 8.4, and `setup-node` and `setup-php` are updated to their
+  current releases.
+
 ## [1.0.4] - 2026-12-15
 
 ### Fixed
